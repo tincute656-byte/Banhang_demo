@@ -197,13 +197,16 @@ drop policy if exists "admins read all orders" on public.orders;
 create policy "admins read all orders" on public.orders
   for select to authenticated using ((select private.is_store_admin()));
 
+drop function if exists public.place_order(text, text, text, text, jsonb, text);
+
 create or replace function public.place_order(
   p_customer_name text,
   p_customer_phone text,
   p_shipping_address text,
   p_payment_method text,
   p_items jsonb,
-  p_note text default null
+  p_note text default null,
+  p_order_code text default null
 )
 returns jsonb
 language plpgsql
@@ -332,8 +335,15 @@ begin
     );
   end loop;
 
-  v_order_sequence := nextval('public.order_code_seq');
-  v_order_code := 'XT-' || to_char(now(), 'YYYY') || '-' || lpad(v_order_sequence::text, greatest(4, pg_catalog.length(v_order_sequence::text)), '0');
+  if p_order_code is not null then
+    if p_order_code !~ ('^XT-' || to_char(now(), 'YYYY') || '-[0-9]{6}$') then
+      raise exception 'INVALID_ORDER_CODE' using errcode = '22023';
+    end if;
+    v_order_code := p_order_code;
+  else
+    v_order_sequence := nextval('public.order_code_seq');
+    v_order_code := 'XT-' || to_char(now(), 'YYYY') || '-' || lpad(v_order_sequence::text, greatest(4, pg_catalog.length(v_order_sequence::text)), '0');
+  end if;
   insert into public.orders (
     order_code, customer_id, customer_phone, customer_name, shipping_address,
     note, items, total_amount, payment_method
@@ -351,8 +361,8 @@ begin
   );
 end;
 $$;
-revoke all on function public.place_order(text, text, text, text, jsonb, text) from public, anon;
-grant execute on function public.place_order(text, text, text, text, jsonb, text) to authenticated;
+revoke all on function public.place_order(text, text, text, text, jsonb, text, text) from public, anon;
+grant execute on function public.place_order(text, text, text, text, jsonb, text, text) to authenticated;
 
 create or replace function public.admin_update_order_status(p_order_id uuid, p_status text)
 returns jsonb

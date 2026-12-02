@@ -30,7 +30,7 @@
         <a href="#care" data-page-route="care">CARE</a>
         <a href="#faq" data-page-route="faq">FAQ</a>
         <button type="button" class="nav-account-trigger" data-open="account" aria-controls="account-panel" aria-label="Đăng nhập"><span data-account-label>ACCOUNT</span></button>
-        <button type="button" class="nav-cart-trigger" data-open="cart" aria-controls="cart-drawer" aria-label="Mở giỏ hàng, 0 sản phẩm">GIỎ HÀNG (<span class="nav-cart-count" id="nav-cart-count">0</span>)</button>
+        <button type="button" class="nav-cart-trigger" data-open="cart" aria-label="Mở giỏ hàng, 0 sản phẩm">GIỎ HÀNG (<span class="nav-cart-count" id="nav-cart-count">0</span>)</button>
         <div class="nav-social-links" aria-label="Kết nối với Xuan Tin">
           <a href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
           <a href="https://www.tiktok.com/@xun.tn754?_r=1&amp;_t=ZS-9BtB8FHNjE2" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
@@ -215,6 +215,67 @@
         <section class="faq-content" aria-live="polite" aria-labelledby="faq-category-title"><p class="eyebrow">ANSWERS / XUAN TIN</p><h2 id="faq-category-title">MEMBERSHIP</h2><div class="faq-items" id="faq-items"></div></section>
       </div>
     </section>
+    <section class="page-view cart-page-view" id="cart" data-page-view="cart" hidden aria-labelledby="cart-page-title">
+      <div class="cart-page-shell">
+        <header class="cart-page-header"><h1 id="cart-page-title">Giỏ hàng</h1><a href="#shop">Tiếp tục mua sắm</a></header>
+        <div class="cart-table-head"><span>SẢN PHẨM</span><span>SỐ LƯỢNG</span></div>
+        <div class="cart-page-items" id="cart-page-items"></div>
+        <div class="cart-page-clear"><button type="button" id="cart-clear-all">Xóa tất cả</button></div>
+        <div class="cart-page-bottom">
+          <p class="cart-page-note">ĐƠN HÀNG / XUAN TIN</p>
+          <aside class="cart-page-summary" aria-label="Tổng giỏ hàng">
+            <div class="cart-page-total"><span>Tổng cộng</span><strong id="cart-page-total">0₫</strong></div>
+            <p class="cart-page-shipping">Thuế và phí vận chuyển được tính khi thanh toán</p>
+            <label class="terms-check"><input id="cart-terms" type="checkbox"><span>Tôi đã đọc và đồng ý với <button type="button" data-info="Điều khoản mua hàng Xuan Tin: Giá sản phẩm và tồn kho được xác nhận trên catalog. Phí giao hàng toàn quốc được báo theo địa chỉ trước khi bạn xác nhận. Đơn COD hoặc chuyển khoản chỉ được shop xác nhận sau khi kiểm tra sản phẩm; website không tự thu tiền. Sản phẩm demo không phải hàng đang bán. Thông tin giao hàng chỉ được gửi lên Supabase khi kết nối database và xác thực số điện thoại; nếu offline, website chỉ lưu bản nháp trên thiết bị này.">điều khoản và điều kiện</button> của Website<span class="required-star">*</span></span></label>
+            <p class="cart-terms-error" id="cart-terms-error" role="status" hidden>Vui lòng đồng ý với điều khoản để tiếp tục.</p>
+            <button type="button" class="cart-checkout-button" id="cart-checkout" disabled>thanh toán</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="page-view checkout-page-view" id="checkout" data-page-view="checkout" hidden aria-labelledby="checkout-page-title">
+      <div class="checkout-page-shell">
+        <div class="checkout-topline"><a href="#cart">← Quay lại giỏ hàng</a><span>XUAN TIN / SECURE CHECKOUT</span></div>
+        <div id="checkout-content">
+          <h1 id="checkout-page-title">Thông tin<br><em>giao hàng.</em></h1>
+          <div class="checkout-layout">
+            <form class="checkout-form" id="checkout-form" novalidate>
+              <p class="checkout-section-label">01 — THÔNG TIN NHẬN HÀNG</p>
+              <label for="checkout-name">HỌ TÊN</label>
+              <input id="checkout-name" name="name" autocomplete="name" maxlength="80" required placeholder="Tên người nhận">
+              <label for="checkout-phone">SỐ ĐIỆN THOẠI</label>
+              <input id="checkout-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" required aria-describedby="checkout-phone-error" aria-invalid="false" placeholder="Nhập số điện thoại Việt Nam">
+              <p class="checkout-field-error" id="checkout-phone-error" role="alert" hidden>Số điện thoại không hợp lệ. Vui lòng nhập đúng số điện thoại di động Việt Nam (10 chữ số).</p>
+              <label for="checkout-address">ĐỊA CHỈ NHẬN HÀNG</label>
+              <textarea id="checkout-address" name="address" autocomplete="street-address" rows="3" maxlength="240" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea>
+              <p class="checkout-section-label checkout-section-payment">02 — THANH TOÁN</p>
+              <label for="checkout-payment">PHƯƠNG THỨC THANH TOÁN MONG MUỐN</label>
+              <select id="checkout-payment" name="payment" required>
+                <option value="COD">COD — Thanh toán khi nhận hàng</option>
+                <option value="BANK_TRANSFER">Chuyển khoản ngân hàng (VietQR)</option>
+              </select>
+              <div class="vietqr-card" id="vietqr-card" hidden>
+                <div class="vietqr-copy"><p class="eyebrow">XUAN TIN / BANK TRANSFER</p><h2>Chuyển khoản<br>VietQR</h2><p id="vietqr-setup-note">Thông tin ngân hàng sẽ được shop xác nhận qua Zalo trước khi bạn chuyển khoản.</p>
+                  <dl><div><dt>Người nhận</dt><dd id="vietqr-account-name">Chưa cấu hình</dd></div><div><dt>Số tài khoản</dt><dd id="vietqr-account-number">—</dd></div><div><dt>Số tiền tham khảo</dt><dd id="vietqr-amount">0₫</dd></div><div><dt>Nội dung chuyển khoản</dt><dd id="vietqr-memo">—</dd></div></dl>
+                </div><div class="vietqr-image-wrap"><img id="vietqr-image" alt="Mã QR chuyển khoản VietQR" hidden><span id="vietqr-placeholder">QR sẽ xuất hiện khi shop cấu hình thông tin ngân hàng.</span></div>
+                <p class="vietqr-shipping-note">Số tiền chưa gồm phí giao. Shop sẽ xác nhận tổng thanh toán và đơn hàng trước khi bạn chuyển khoản.</p>
+              </div>
+              <label for="checkout-note">GHI CHÚ <span>(KHÔNG BẮT BUỘC)</span></label>
+              <textarea id="checkout-note" name="note" rows="3" maxlength="500" placeholder="Khung giờ nhận hàng hoặc lưu ý khác"></textarea>
+              <label class="order-confirm"><input id="checkout-confirm" type="checkbox" required><span>Mình đã kiểm tra thông tin nhận hàng. Shop sẽ xác nhận sản phẩm, phí giao và đơn trước khi xử lý.</span></label>
+              <div class="checkout-otp" id="checkout-otp-block" hidden><label for="checkout-otp">MÃ SMS XÁC NHẬN</label><input id="checkout-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Nhập 6 chữ số"><p>Mã xác nhận đã gửi tới <strong id="checkout-otp-destination"></strong>. Nhập mã này để ghi đơn lên Supabase.</p></div>
+              <button class="button button-black button-wide checkout-submit" type="submit" id="checkout-submit">HOÀN TẤT ĐẶT HÀNG <span aria-hidden="true">↗</span></button>
+              <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
+              <p class="checkout-policy-note">Shop giao toàn quốc; phí và thời gian sẽ được báo theo địa chỉ trước khi bạn xác nhận. Dữ liệu đơn thật cần xác thực SMS và kết nối Supabase.</p>
+            </form>
+            <aside class="checkout-summary" aria-label="Tóm tắt đơn hàng"><div class="checkout-summary-head"><p class="checkout-section-label">TÓM TẮT ĐƠN HÀNG</p><a href="#cart">SỬA</a></div><div id="checkout-summary-items"></div><div class="checkout-summary-total"><span>Tổng tham khảo</span><strong id="checkout-summary-total">0₫</strong></div><p class="checkout-summary-shipping">Phí vận chuyển được shop báo theo địa chỉ.</p></aside>
+          </div>
+        </div>
+        <section class="order-receipt" id="order-receipt" hidden aria-labelledby="receipt-title">
+          <p class="eyebrow" id="receipt-eyebrow">XUAN TIN / ORDER RECEIVED</p><h1 id="receipt-title">Đặt hàng<br><em>thành công!</em></h1><p class="receipt-status" id="receipt-status"></p><div class="receipt-code-label">MÃ ĐƠN HÀNG</div><strong class="receipt-code" id="receipt-code"></strong><div class="receipt-items" id="receipt-items"></div><p class="receipt-total"><span>Tổng tham khảo</span><strong id="receipt-total"></strong></p><p class="receipt-footnote" id="receipt-footnote">Shop sẽ xác nhận phí giao và thông tin đơn qua Zalo.</p><div class="receipt-actions"><a class="button button-black" href="https://zalo.me/0981959963" target="_blank" rel="noopener noreferrer">LIÊN HỆ HỖ TRỢ QUA ZALO <span aria-hidden="true">↗</span></a><a class="receipt-continue" href="#shop">Tiếp tục mua sắm</a></div>
+        </section>
+      </div>
+    </section>
     <section class="page-view admin-view" id="admin" data-page-view="admin" hidden aria-labelledby="admin-title">
       <div class="admin-hero page-shell"><p class="eyebrow">XUAN TIN / PRIVATE STUDIO</p><h1 id="admin-title">QUẢN TRỊ<br><em>CỬA HÀNG.</em></h1><p id="admin-auth-status" class="admin-status" role="status" aria-live="polite"></p><button type="button" class="button button-black" id="admin-login-trigger" data-open="account" hidden>ĐĂNG NHẬP CHỦ SHOP <span aria-hidden="true">↗</span></button></div>
       <div class="admin-content page-shell" id="admin-content" hidden>
@@ -256,7 +317,7 @@
           <p class="form-note" id="newsletter-status" aria-live="polite">Form minh họa, chưa gửi/lưu email.</p>
         </div>
         <div class="footer-column"><p class="footer-label">NAVIGATE</p><a href="#shop">Tìm kiếm sản phẩm</a><a href="#about">Giới thiệu Xuan Tin</a><a href="#lookbook">Lookbook</a><button type="button" data-open="account">Đăng nhập</button><a href="#admin">Quản trị cửa hàng</a></div>
-        <div class="footer-column"><p class="footer-label">CUSTOMER CARE</p><button type="button" data-info="Shop nhận yêu cầu giao hàng toàn quốc. Phí giao và thời gian dự kiến được báo theo địa chỉ, gói hàng và tuyến vận chuyển qua Zalo trước khi bạn xác nhận; website không thu tiền.">Vận chuyển</button><button type="button" data-info="Shop nhận yêu cầu đổi trong khoảng 3–5 ngày tùy khu vực. Sản phẩm cần nguyên vẹn 100% như lúc shop gửi; shop chịu phí gửi trả. Nhắn Zalo sớm sau khi nhận để xác nhận thời hạn và hướng dẫn áp dụng.">Đổi trả</button><button type="button" data-info="Bảng số đo và size thật chưa được cung cấp. Vui lòng hỏi shop qua Zalo trước khi chọn size; catalog hiện tại vẫn dùng size và hình minh họa.">Size guide</button><button type="button" data-info="Website không lưu thông tin bạn nhập trong form yêu cầu. Khi bấm nút, nội dung được chép vào clipboard và Zalo được mở; chỉ khi bạn tự dán và gửi thì thông tin mới được chuyển cho shop qua Zalo.">Quyền riêng tư</button><button type="button" data-info="Shop nhận COD hoặc chuyển khoản. Shop sẽ xác nhận lựa chọn và hướng dẫn thanh toán trong Zalo sau khi kiểm tra sản phẩm, giá và phí giao. Website không thu tiền; yêu cầu chưa phải đơn đã chốt.">Thanh toán</button></div>
+        <div class="footer-column"><p class="footer-label">CUSTOMER CARE</p><button type="button" data-info="Shop nhận yêu cầu giao hàng toàn quốc. Phí giao và thời gian dự kiến được báo theo địa chỉ, gói hàng và tuyến vận chuyển qua Zalo trước khi bạn xác nhận; website không thu tiền.">Vận chuyển</button><button type="button" data-info="Shop nhận yêu cầu đổi trong khoảng 3–5 ngày tùy khu vực. Sản phẩm cần nguyên vẹn 100% như lúc shop gửi; shop chịu phí gửi trả. Nhắn Zalo sớm sau khi nhận để xác nhận thời hạn và hướng dẫn áp dụng.">Đổi trả</button><button type="button" data-info="Bảng số đo và size thật chưa được cung cấp. Vui lòng hỏi shop qua Zalo trước khi chọn size; catalog hiện tại vẫn dùng size và hình minh họa.">Size guide</button><button type="button" data-info="Thông tin đơn được gửi tới Supabase sau khi xác thực SMS; nếu mất kết nối, website chỉ lưu bản nháp trên thiết bị. Shop chỉ dùng thông tin để xử lý đơn.">Quyền riêng tư</button><button type="button" data-info="Shop nhận COD hoặc chuyển khoản. Đơn được lưu sau khi kiểm tra tồn kho; website không tự thu tiền. Nếu đã cấu hình tài khoản nhận, VietQR hiển thị số tiền hàng và mã đơn; shop vẫn xác nhận phí giao trước khi thanh toán.">Thanh toán</button></div>
         <div class="footer-column"><p class="footer-label">FOLLOW THE DROP</p><div class="footer-social-row" role="group" aria-label="Mạng xã hội và liên hệ Xuan Tin">
           <a class="footer-social-icon" href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram @_xuantinnn" title="Instagram @_xuantinnn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/></svg></a>
           <a class="footer-social-icon" href="https://www.tiktok.com/@xun.tn754?_r=1&amp;_t=ZS-9BtB8FHNjE2" target="_blank" rel="noopener noreferrer" aria-label="TikTok @xun.tn754" title="TikTok @xun.tn754"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.9 8.4a8 8 0 0 1-4.7-1.5v8a5.7 5.7 0 1 1-5-5.65v3.4a2.35 2.35 0 1 0 1.7 2.25V2.8h3.5c.18 2.55 2 4.5 4.5 4.85v.75Z"/></svg></a>
@@ -276,41 +337,10 @@
       <div class="cart-total"><span id="cart-total-label">TỔNG THAM KHẢO · GIÁ DEMO</span><strong id="cart-total">0 ₫</strong></div>
       <p class="demo-disclaimer" id="cart-disclaimer">Sản phẩm và giá đang minh họa. Hãy nhắn shop xác nhận trước khi đặt.</p>
       <div class="drawer-contact" aria-label="Liên hệ Xuan Tin"><span>CẦN HỎI THÊM?</span><a href="https://zalo.me/0981959963" target="_blank" rel="noopener noreferrer">Zalo</a><a href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a><a href="tel:0981959963">Gọi shop</a></div>
-      <button type="button" class="button button-black button-wide" id="begin-order">TIẾN HÀNH ĐẶT HÀNG <span aria-hidden="true">↗</span></button>
+      <a href="#cart" class="button button-black button-wide drawer-view-cart" id="begin-order">XEM GIỎ HÀNG <span aria-hidden="true">↗</span></a>
     </div>
   </aside>
 
-  <section class="dialog-panel order-panel" id="order-panel" role="dialog" aria-modal="true" aria-labelledby="order-title" hidden>
-    <div class="dialog-top"><p class="eyebrow" id="order-dialog-eyebrow">XUAN TIN / CHECKOUT</p><button type="button" class="close-button" data-close aria-label="Đóng đặt hàng">×</button></div>
-    <h2 id="order-title">GỬI YÊU CẦU<br><em>ĐẶT HÀNG.</em></h2>
-    <p class="order-intro" id="order-intro">Điền thông tin nhận hàng. Shop xác nhận đơn và phí vận chuyển trước khi gửi.</p>
-    <p class="order-auth-note" id="order-auth-note" hidden>Bạn cần đăng nhập bằng số điện thoại đã xác thực để tạo đơn thật. <button type="button" data-open="account">Đăng nhập bằng SMS</button></p>
-    <div class="order-summary" id="order-summary" aria-label="Sản phẩm trong yêu cầu"></div>
-    <form class="order-form" id="order-form" novalidate>
-      <label for="order-name">HỌ TÊN</label>
-      <input id="order-name" name="name" autocomplete="name" maxlength="80" required placeholder="Tên người nhận">
-      <label for="order-phone">SỐ ĐIỆN THOẠI</label>
-      <input id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" required aria-describedby="order-phone-error" aria-invalid="false" placeholder="Số điện thoại Việt Nam">
-      <p class="order-field-error" id="order-phone-error" role="alert" hidden>Số điện thoại không hợp lệ. Hãy nhập số di động Việt Nam.</p>
-      <label for="order-address">ĐỊA CHỈ NHẬN HÀNG</label>
-      <textarea id="order-address" name="address" autocomplete="street-address" rows="2" maxlength="240" required placeholder="Số nhà, đường, phường/xã, tỉnh/thành"></textarea>
-      <label for="order-payment">PHƯƠNG THỨC THANH TOÁN MONG MUỐN</label>
-      <select id="order-payment" name="payment" required>
-        <option value="" selected disabled>Chọn phương thức</option>
-        <option value="COD">COD · thanh toán khi nhận hàng</option>
-        <option value="BANK_TRANSFER">Chuyển khoản ngân hàng · shop xác nhận qua Zalo</option>
-      </select>
-      <label for="order-note">GHI CHÚ <span>(KHÔNG BẮT BUỘC)</span></label>
-      <textarea id="order-note" name="note" rows="2" maxlength="240" placeholder="Khung giờ nhận hàng hoặc lưu ý khác"></textarea>
-      <label class="order-confirm"><input id="order-confirm" type="checkbox" required><span>Mình đã kiểm tra thông tin nhận hàng. Shop sẽ xác nhận hàng và phí giao trước khi xử lý đơn.</span></label>
-      <button class="button button-black button-wide" type="submit" id="order-submit">GỬI YÊU CẦU QUA ZALO <span aria-hidden="true">↗</span></button>
-    </form>
-    <p class="order-status" id="order-status" role="status" aria-live="polite"></p>
-    <p class="order-zalo-link-wrap"><a class="order-zalo-link" href="https://zalo.me/0981959963" target="_blank" rel="noopener noreferrer">Mở chat Zalo với Xuan Tin ↗</a></p>
-    <textarea class="order-message-fallback" id="order-message-fallback" aria-label="Nội dung tin nhắn đặt hàng để sao chép thủ công" readonly hidden></textarea>
-    <div class="order-success" id="order-success" hidden><p class="eyebrow">XUAN TIN / ORDER RECEIVED</p><h3>ĐÃ GỬI<br><em>YÊU CẦU.</em></h3><p>Mã đơn của bạn</p><strong id="order-success-code"></strong><p>Shop sẽ xác nhận hàng và phí giao qua Zalo trước khi chốt.</p><a class="button button-black button-wide" id="order-success-zalo" href="https://zalo.me/0981959963" target="_blank" rel="noopener noreferrer">NHẮN XÁC NHẬN QUA ZALO <span aria-hidden="true">↗</span></a><button type="button" class="order-success-close" data-close>TIẾP TỤC MUA SẮM</button></div>
-    <p class="order-caveat" id="order-caveat">Nếu chưa kết nối database hoặc giỏ có mẫu minh họa, website sẽ tạo tin nhắn để bạn tự gửi shop qua Zalo; đó chưa phải đơn đã chốt.</p>
-  </section>
 
   <section class="dialog-panel search-panel" id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
     <div class="dialog-top"><p class="eyebrow">XUAN TIN / FIND YOUR FIT</p><button type="button" class="close-button" data-close aria-label="Đóng tìm kiếm">×</button></div>

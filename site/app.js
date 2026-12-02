@@ -4,6 +4,7 @@ import {
   createStoreOrder, isStoreAdmin, fetchAdminOrders, updateStoreOrderStatus,
   fetchAdminProducts, saveStoreProduct, uploadProductImage, subscribeToStoreOrders,
 } from "./store-api.js";
+import { initCheckout } from "./checkout.js";
 
 document.documentElement.classList.add("js");
 
@@ -209,6 +210,7 @@ menuToggle?.addEventListener("click", () => {
 mainNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
 
 const bag = readBag();
+let checkoutUi = null;
 function readBag() {
   try { const parsed = JSON.parse(localStorage.getItem("xt-demo-bag") || "[]"); return Array.isArray(parsed) ? parsed : []; }
   catch { return []; }
@@ -245,8 +247,7 @@ function updateBag() {
   if (cartDisclaimer) cartDisclaimer.textContent = demoCart
     ? "Có sản phẩm minh họa trong giỏ. Hãy nhắn shop xác nhận hàng thật, giá và phí giao; đây chưa phải đơn đã chốt."
     : "Giá và số lượng lấy từ catalog. Shop sẽ xác nhận tồn kho, phí giao và đơn qua Zalo; website chưa thu tiền.";
-  const checkoutButton = document.querySelector("#begin-order");
-  if (checkoutButton) checkoutButton.disabled = itemCount === 0;
+  checkoutUi?.refresh();
 }
 function addToBag() {
   const status = document.querySelector("#size-status");
@@ -360,166 +361,30 @@ async function refreshCatalog() {
 }
 refreshCatalog();
 
-const orderPanel = document.querySelector("#order-panel");
-const orderForm = document.querySelector("#order-form");
-const orderPhone = document.querySelector("#order-phone");
-const orderPhoneError = document.querySelector("#order-phone-error");
-const orderStatus = document.querySelector("#order-status");
-const orderMessageFallback = document.querySelector("#order-message-fallback");
-let authSession = null;
-let authUser = null;
-let customerProfile = null;
-let realOrderMode = false;
-
-function renderOrderSummary() {
-  const summary = document.querySelector("#order-summary");
-  const lines = bag.map((item) => {
-    const product = productById(item.id);
-    if (!product) return "";
-    return `<li><span>${escapeHtml(product.name)} · ${escapeHtml(item.colorName)} · ${escapeHtml(item.size)} × ${item.qty}</span><strong>${formatPrice(product.price * item.qty)}</strong></li>`;
-  }).filter(Boolean);
-  const total = bag.reduce((sum, item) => sum + (productById(item.id)?.price || 0) * item.qty, 0);
-  const isDemoCart = bag.some((item) => productById(item.id)?.isDemo);
-  summary.innerHTML = `<p class="eyebrow">SẢN PHẨM ĐANG CHỌN${isDemoCart ? " · GIÁ DEMO" : " · CATALOG XUAN TIN"}</p><ul>${lines.join("")}</ul><p class="order-summary-total"><span>${isDemoCart ? "Tổng tham khảo" : "Tạm tính"}</span><strong>${formatPrice(total)}</strong></p>`;
-}
-
-document.querySelector("#begin-order").addEventListener("click", () => {
-  if (!bag.length) return;
-  const allRealProducts = bag.every((item) => productById(item.id) && !productById(item.id).isDemo);
-  realOrderMode = Boolean(supabaseConfigured && allRealProducts);
-  if (realOrderMode && !authUser) {
-    authProviderNote.textContent = "Đăng nhập bằng SMS để xác thực số điện thoại trước khi gửi đơn thật.";
-    authProviderNote.hidden = false;
-    openPanel(accountPanel);
-    showAccountStep("account-login-step");
-    return;
-  }
-  orderForm.reset();
-  orderForm.hidden = false;
-  document.querySelector("#order-summary").hidden = false;
-  document.querySelector("#order-success").hidden = true;
-  document.querySelector("#order-intro").hidden = false;
-  document.querySelector("#order-caveat").hidden = false;
-  orderPhone.setAttribute("aria-invalid", "false");
-  orderPhoneError.hidden = true;
-  orderStatus.textContent = "";
-  orderMessageFallback.value = "";
-  orderMessageFallback.hidden = true;
-  document.querySelector("#order-auth-note").hidden = !realOrderMode || Boolean(authUser);
-  document.querySelector("#order-dialog-eyebrow").textContent = realOrderMode ? "XUAN TIN / SECURE CHECKOUT" : "XUAN TIN / ORDER REQUEST";
-  document.querySelector("#order-title").innerHTML = realOrderMode ? "HOÀN TẤT<br><em>ĐƠN HÀNG.</em>" : "GỬI YÊU CẦU<br><em>ĐẶT HÀNG.</em>";
-  document.querySelector("#order-intro").textContent = realOrderMode
-    ? "Thông tin đơn được lưu vào tài khoản. Shop xác nhận tồn kho và phí giao theo địa chỉ trước khi gửi."
-    : "Giỏ có sản phẩm minh họa hoặc website chưa kết nối database. Hãy gửi yêu cầu cho shop xác nhận trước khi đặt.";
-  document.querySelector("#order-submit").innerHTML = realOrderMode ? 'TẠO ĐƠN HÀNG <span aria-hidden="true">↗</span>' : 'SAO CHÉP &amp; MỞ ZALO <span aria-hidden="true">↗</span>';
-  document.querySelector("#order-caveat").textContent = realOrderMode
-    ? "Đây là yêu cầu đặt hàng được ghi nhận trong database; chưa thu tiền. Shop sẽ báo phí giao và xác nhận đơn qua Zalo."
-    : "Website không lưu form trong database ở chế độ demo. Zalo chỉ nhận thông tin khi bạn tự dán và gửi tin nhắn.";
-  document.querySelector("#order-payment").value = "";
-  orderPhone.value = realOrderMode ? accountPhone : "";
-  orderPhone.readOnly = realOrderMode;
-  document.querySelector("#order-name").value = customerProfile?.full_name || "";
-  document.querySelector("#order-address").value = customerProfile?.default_address || "";
-  renderOrderSummary();
-  openPanel(orderPanel);
+checkoutUi = initCheckout({
+  bag,
+  productById,
+  formatPrice,
+  escapeHtml,
+  garmentSvg,
+  saveBag,
+  updateBag,
+  isValidVietnamesePhone,
+  toNationalPhone,
+  toInternationalPhone,
+  maskPhone,
+  supabaseConfigured,
+  sendPhoneOtp,
+  verifyPhoneOtp,
+  createStoreOrder,
+  getAuthUser: () => authUser,
+  getAccountPhone: () => accountPhone,
+  getCustomerProfile: () => customerProfile,
+  setCustomerProfile: (profile) => { customerProfile = profile; },
+  applyAuthenticatedSession,
+  navigateToHash,
 });
-
-function validateOrderPhone(showError = false) {
-  const clean = orderPhone.value.replace(/[\s-]/g, "");
-  if (clean !== orderPhone.value) orderPhone.value = clean;
-  const valid = isValidVietnamesePhone(clean);
-  orderPhone.setAttribute("aria-invalid", String(showError && !valid));
-  orderPhoneError.hidden = !showError || valid;
-  return valid;
-}
-
-orderPhone.addEventListener("input", () => {
-  if (orderPhone.value.trim()) validateOrderPhone(true);
-  else { orderPhone.setAttribute("aria-invalid", "false"); orderPhoneError.hidden = true; }
-});
-
-orderForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!orderForm.checkValidity()) { orderForm.reportValidity(); return; }
-  if (!validateOrderPhone(true)) { orderPhone.focus(); return; }
-
-  if (realOrderMode) {
-    if (!authUser || toNationalPhone(authUser.phone || "") !== toNationalPhone(orderPhone.value)) {
-      orderStatus.textContent = "Số điện thoại nhận đơn phải trùng với số đã xác thực. Vui lòng đăng nhập lại.";
-      return;
-    }
-    const submitButton = document.querySelector("#order-submit");
-    submitButton.disabled = true;
-    orderStatus.textContent = "Đang lưu đơn hàng an toàn…";
-    try {
-      const result = await createStoreOrder({
-        customerName: document.querySelector("#order-name").value.trim(),
-        customerPhone: toNationalPhone(orderPhone.value),
-        shippingAddress: document.querySelector("#order-address").value.trim(),
-        paymentMethod: document.querySelector("#order-payment").value,
-        items: bag.map((item) => ({
-          product_id: productById(item.id).id,
-          size: item.size,
-          color_name: item.colorName,
-          quantity: item.qty,
-        })),
-        note: document.querySelector("#order-note").value.trim(),
-      });
-      const name = document.querySelector("#order-name").value.trim();
-      const address = document.querySelector("#order-address").value.trim();
-      customerProfile = { full_name: name, default_address: address };
-      bag.splice(0, bag.length);
-      saveBag();
-      updateBag();
-      orderForm.hidden = true;
-      document.querySelector("#order-summary").hidden = true;
-      document.querySelector("#order-intro").hidden = true;
-      document.querySelector("#order-caveat").hidden = true;
-      document.querySelector("#order-status").textContent = "";
-      document.querySelector("#order-success-code").textContent = result.order_code;
-      document.querySelector("#order-success").hidden = false;
-      refreshCustomerOrders().catch((error) => console.warn("Không tải lại được lịch sử đơn sau checkout.", error));
-    } catch (error) {
-      orderStatus.textContent = explainStoreError(error);
-    } finally {
-      submitButton.disabled = false;
-    }
-    return;
-  }
-
-  const lines = bag.map((item) => {
-    const product = productById(item.id);
-    if (!product) return "";
-    return `- ${product.name} / ${item.colorName} / size ${item.size} × ${item.qty} — ${formatPrice(product.price * item.qty)} (giá minh họa)`;
-  }).filter(Boolean);
-  const phone = toNationalPhone(orderPhone.value.replace(/[\s-]/g, ""));
-  const payment = document.querySelector("#order-payment").value;
-  const note = document.querySelector("#order-note").value.trim();
-  const message = [
-    "XUAN TIN — YÊU CẦU TƯ VẤN ĐẶT HÀNG",
-    `Họ tên: ${document.querySelector("#order-name").value.trim()}`,
-    `Số điện thoại: ${phone}`,
-    `Địa chỉ nhận hàng: ${document.querySelector("#order-address").value.trim()}`,
-    `Thanh toán mong muốn: ${payment === "BANK_TRANSFER" ? "Chuyển khoản" : payment} (shop xác nhận qua Zalo)`,
-    "Sản phẩm tham khảo:",
-    ...lines,
-    `Tổng tham khảo (giá demo): ${document.querySelector("#cart-total").textContent}`,
-    note ? `Ghi chú: ${note}` : "",
-    "Nhờ shop xác nhận sản phẩm còn hàng, giá thật, phí giao hàng và thanh toán COD/chuyển khoản trước khi chốt. Tin nhắn này chưa phải đơn mua đã xác nhận.",
-  ].filter(Boolean).join("\n");
-
-  window.open("https://zalo.me/0981959963", "_blank", "noopener,noreferrer");
-  try {
-    await navigator.clipboard.writeText(message);
-    orderStatus.textContent = "Đã sao chép tin nhắn và mở Zalo. Hãy dán nội dung để gửi; shop sẽ xác nhận chi tiết trước khi chốt.";
-  } catch {
-    orderMessageFallback.value = message;
-    orderMessageFallback.hidden = false;
-    orderMessageFallback.focus();
-    orderMessageFallback.select();
-    orderStatus.textContent = "Không thể tự sao chép. Hãy sao chép nội dung trong khung bên dưới rồi dán vào Zalo.";
-  }
-});
+checkoutUi.refresh();
 
 const accountPanel = document.querySelector("#account-panel");
 const accountSteps = [...accountPanel.querySelectorAll(".account-step")];
@@ -569,24 +434,46 @@ function explainStoreError(error) {
 async function refreshCustomerOrders() {
   const container = document.querySelector("#account-orders-list");
   if (!container) return;
+  const localOrders = (() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem("xt-customer-orders") || "[]");
+      return Array.isArray(stored) ? stored.filter((order) => toNationalPhone(order.customer_phone || "") === accountPhone) : [];
+    } catch { return []; }
+  })();
   if (!authUser || !supabaseConfigured) {
-    container.innerHTML = `<p>Đăng nhập để xem lịch sử đơn hàng.</p>`;
+    if (!accountPhone) { container.innerHTML = "<p>Đăng nhập để xem lịch sử đơn hàng.</p>"; return; }
+    renderAccountOrders(container, localOrders);
     return;
   }
-  container.innerHTML = `<p>Đang tải đơn hàng…</p>`;
+  container.innerHTML = "<p>Đang tải đơn hàng…</p>";
   try {
-    const orders = await fetchCustomerOrders(authUser.id);
-    if (!orders.length) {
-      container.innerHTML = `<p>Bạn chưa có đơn hàng nào.</p>`;
-      return;
-    }
-    const statusLabels = { pending: "Chờ xác nhận", confirmed: "Đã xác nhận", shipping: "Đang giao", completed: "Hoàn thành", cancelled: "Đã hủy" };
-    container.innerHTML = orders.map((order) => `<article class="account-order"><div><strong>${escapeHtml(order.order_code)}</strong><span>${new Date(order.created_at).toLocaleDateString("vi-VN")}</span></div><p>${order.items.length} sản phẩm · ${formatPrice(Number(order.total_amount))}</p><span class="order-status-pill">${statusLabels[order.status] || escapeHtml(order.status)}</span></article>`).join("");
+    const remoteOrders = await fetchCustomerOrders(authUser.id);
+    const merged = new Map(localOrders.map((order) => [order.order_code, order]));
+    remoteOrders.forEach((order) => merged.set(order.order_code, order));
+    renderAccountOrders(container, [...merged.values()]);
   } catch (error) {
-    container.innerHTML = `<p>${escapeHtml(explainStoreError(error))}</p>`;
+    if (localOrders.length) renderAccountOrders(container, localOrders);
+    else container.innerHTML = "<p>" + escapeHtml(explainStoreError(error)) + "</p>";
   }
 }
-
+document.addEventListener("xt:order-saved", () => {
+  refreshCustomerOrders().catch((error) => console.warn("Không tải lại được lịch sử đơn.", error));
+});
+document.addEventListener("xt:order-saved", () => {
+  refreshCustomerOrders().catch((error) => console.warn("Không tải lại được lịch sử đơn.", error));
+});
+function renderAccountOrders(container, orders) {
+  if (!orders.length) {
+    container.innerHTML = "<p>" + (accountPhone ? "Bạn chưa có đơn hàng nào." : "Đăng nhập để xem lịch sử đơn hàng.") + "</p>";
+    return;
+  }
+  const statusLabels = { pending: "Chờ xác nhận", confirmed: "Đã xác nhận", shipping: "Đang giao", completed: "Hoàn thành", cancelled: "Đã hủy", local_draft: "Chưa gửi đến shop" };
+  container.innerHTML = orders.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).map((order) => {
+    const count = Array.isArray(order.items) ? order.items.length : 0;
+    const localNote = order.local_state === "pending_sync" ? "<p>Đơn lưu trên thiết bị · chưa chuyển tới shop.</p>" : "";
+    return "<article class=\"account-order\"><div><strong>" + escapeHtml(order.order_code) + "</strong><span>" + new Date(order.created_at).toLocaleDateString("vi-VN") + "</span></div><p>" + count + " sản phẩm · " + formatPrice(Number(order.total_amount)) + "</p><span class=\"order-status-pill\">" + (statusLabels[order.status] || escapeHtml(order.status)) + "</span>" + localNote + "</article>";
+  }).join("");
+}
 async function applyAuthenticatedSession(session) {
   authSession = session || null;
   authUser = session?.user || null;
@@ -761,7 +648,7 @@ if (supabaseConfigured) {
 
 document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => {
   const kind = button.dataset.open;
-  if (kind === "cart") { updateBag(); openPanel(cartDrawer); }
+  if (kind === "cart") { closeMenu(); closePanel(); updateBag(); navigateToHash("cart"); }
   if (kind === "search") openPanel(document.querySelector("#search-panel"));
   if (kind === "account") {
     closeMenu();
@@ -1082,7 +969,7 @@ const faqData = {
     { question: "Màu sắc trên website có giống sản phẩm thật không?", answer: "Hình ảnh hiện tại là minh họa vector. Màu và chất liệu thật sẽ được cập nhật trong catalog trước khi mở bán." },
   ] },
   payment: { title: "PAYMENT", questions: [
-    { question: "Shop nhận thanh toán bằng cách nào?", answer: "Shop nhận COD hoặc chuyển khoản. Sau khi kiểm tra sản phẩm, giá và phí giao, shop sẽ xác nhận phương thức và hướng dẫn qua Zalo. Website không nhận thanh toán; bạn quyết định sau khi nhận đủ thông tin." },
+    { question: "Shop nhận thanh toán bằng cách nào?", answer: "Shop nhận COD hoặc chuyển khoản. Website ghi nhận đơn lên Supabase nhưng không tự thu tiền. Nếu shop cấu hình thông tin ngân hàng, VietQR hiển thị số tiền hàng và mã đơn; phí giao được xác nhận riêng qua Zalo." },
     { question: "Giá đang hiển thị có phải giá bán thật không?", answer: "Không. Tên sản phẩm, hình minh họa, size và giá hiện tại đều là dữ liệu mẫu để trình diễn giao diện." },
   ] },
 };
@@ -1298,10 +1185,11 @@ document.querySelector("#admin-product-form").addEventListener("submit", async (
 });
 
 const pageViews = [...document.querySelectorAll("[data-page-view]")];
-const routeAliases = { home: "home", top: "home", lookbook: "home", shop: "shop", about: "about", care: "care", faq: "faq", admin: "admin" };
+const routeAliases = { home: "home", top: "home", lookbook: "home", shop: "shop", cart: "cart", checkout: "checkout", about: "about", care: "care", faq: "faq", admin: "admin" };
 function renderCurrentPage() {
   const key = window.location.hash.replace(/^#/, "") || "home";
-  const page = routeAliases[key] || "home";
+  let page = routeAliases[key] || "home";
+  if (page === "checkout" && !bag.length && document.querySelector("#order-receipt")?.hidden) { page = "cart"; window.history.replaceState(null, "", "#cart"); }
   pageViews.forEach((view) => {
     const active = view.dataset.pageView === page;
     view.hidden = !active;
@@ -1315,6 +1203,8 @@ function renderCurrentPage() {
   });
   requestAnimationFrame(() => {
     if (page === "admin") refreshAdminDashboard();
+    if (page === "cart") updateBag();
+    if (page === "checkout") checkoutUi?.refresh();
     if (page === "home") {
       recenterRailOnOriginal(currentRailIndex);
       updateRailPosition();
@@ -1337,6 +1227,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    if (activePanel === cartDrawer) closePanel();
     navigateToHash(hash);
     closeMenu();
   });

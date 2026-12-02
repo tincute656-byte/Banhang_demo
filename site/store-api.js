@@ -80,7 +80,7 @@ export async function fetchCustomerOrders(userId) {
   return data || [];
 }
 
-export async function createStoreOrder({ customerName, customerPhone, shippingAddress, paymentMethod, items, note }) {
+export async function createStoreOrder({ orderCode, customerName, customerPhone, shippingAddress, paymentMethod, items, note }) {
   const client = requireSupabase();
   const { data, error } = await client.rpc("place_order", {
     p_customer_name: customerName,
@@ -89,6 +89,7 @@ export async function createStoreOrder({ customerName, customerPhone, shippingAd
     p_payment_method: paymentMethod,
     p_items: items,
     p_note: note || null,
+    p_order_code: orderCode || null,
   });
   if (error) throw error;
   return data;
