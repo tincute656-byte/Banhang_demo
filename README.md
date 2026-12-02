@@ -1,4 +1,4 @@
-# Xuan Tin — storefront demo
+# Banhang_demo — Xuan Tin storefront
 
 A responsive Vietnamese streetwear storefront concept for Xuan Tin, built as a static website.
 
