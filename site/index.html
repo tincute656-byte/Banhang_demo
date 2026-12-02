@@ -8,14 +8,14 @@
   <title>Xuan Tin — Wear your own rhythm</title>
   <link rel="icon" href="assets/xuan-tin-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
 
   <div class="demo-ribbon" role="note">
     <span>PREVIEW 001</span><i aria-hidden="true">✳</i>
-    <span>BẢN DEMO CỬA HÀNG · HÌNH VẼ, TÊN MẪU, SIZE VÀ GIÁ ĐỀU LÀ MINH HỌA</span>
+    <span id="store-preview-copy">BẢN DEMO CỬA HÀNG · HÌNH VẼ, TÊN MẪU, SIZE VÀ GIÁ ĐỀU LÀ MINH HỌA</span>
     <span class="ribbon-right">XUAN TIN / VIET NAM</span>
   </div>
 
@@ -110,6 +110,12 @@
       </div>
     </section>
 
+    <section class="home-edit page-shell" aria-labelledby="home-edit-title">
+      <div class="home-edit-head" data-reveal><div><p class="eyebrow">02 / THE CURRENT EDIT</p><h2 id="home-edit-title">MÓN ĐỒ<br><em>ĐANG LÊN NHỊP.</em></h2></div><a class="underlined-link" href="#shop">XEM TẤT CẢ <span aria-hidden="true">↗</span></a></div>
+      <p class="home-edit-note" id="home-catalog-note">Catalog mẫu sẽ được thay bằng sản phẩm Xuan Tin khi shop cập nhật.</p>
+      <div class="product-grid home-product-grid" id="home-product-grid" aria-label="Sản phẩm nổi bật"></div>
+    </section>
+
     <section class="home-closer page-shell" data-reveal>
       <p class="eyebrow">XUAN TIN / EVERYDAY UNIFORM</p>
       <h2>MẶC ĐIỀU BẠN<br><em>MUỐN NHỚ.</em></h2>
@@ -130,7 +136,7 @@
         </div>
       </nav>
       <div class="page-shell">
-        <div class="shop-topline" data-reveal><p class="eyebrow"><span>02 / THE SHOP</span><span class="section-index">DROP 001 · DEMO CATALOG</span></p><p class="demo-note">Tên, ảnh, lựa chọn size và giá bên dưới chỉ dùng để minh họa tương tác.</p></div>
+        <div class="shop-topline" data-reveal><p class="eyebrow"><span>02 / THE SHOP</span><span class="section-index" id="catalog-label">DROP 001 · DEMO CATALOG</span></p><p class="demo-note">Tên, ảnh, lựa chọn size và giá bên dưới chỉ dùng để minh họa tương tác.</p></div>
         <div class="shop-heading" data-reveal>
           <h2 id="shop-title">DAILY<br><em>ROTATION.</em></h2>
           <p>Chọn một món. Tự phối theo cách của bạn.<br>Mẫu thật sẽ được cập nhật khi shop có catalog.</p>
@@ -140,7 +146,7 @@
         </div>
         <p id="filter-status" class="visually-hidden" aria-live="polite">Đang hiển thị tất cả sản phẩm demo.</p>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
-        <div class="shop-footline"><span>05 / 05 SAMPLE STYLES</span><span>PRODUCT IMAGERY: ORIGINAL VECTOR STUDIES</span></div>
+        <div class="shop-footline"><span id="catalog-count">05 / 05 SAMPLE STYLES</span><span id="catalog-media-note">PRODUCT IMAGERY: ORIGINAL VECTOR STUDIES</span></div>
       </div>
     </section>
     </div>
@@ -209,6 +215,30 @@
         <section class="faq-content" aria-live="polite" aria-labelledby="faq-category-title"><p class="eyebrow">ANSWERS / XUAN TIN</p><h2 id="faq-category-title">MEMBERSHIP</h2><div class="faq-items" id="faq-items"></div></section>
       </div>
     </section>
+    <section class="page-view admin-view" id="admin" data-page-view="admin" hidden aria-labelledby="admin-title">
+      <div class="admin-hero page-shell"><p class="eyebrow">XUAN TIN / PRIVATE STUDIO</p><h1 id="admin-title">QUẢN TRỊ<br><em>CỬA HÀNG.</em></h1><p id="admin-auth-status" class="admin-status" role="status" aria-live="polite"></p><button type="button" class="button button-black" id="admin-login-trigger" data-open="account" hidden>ĐĂNG NHẬP CHỦ SHOP <span aria-hidden="true">↗</span></button></div>
+      <div class="admin-content page-shell" id="admin-content" hidden>
+        <section class="admin-section"><div class="admin-section-head"><div><p class="eyebrow">01 / ORDERS · REALTIME</p><h2>ĐƠN HÀNG</h2></div><button type="button" class="button" id="admin-refresh-orders">LÀM MỚI</button></div><div class="admin-orders" id="admin-orders"></div></section>
+        <section class="admin-section"><div class="admin-section-head"><div><p class="eyebrow">02 / PRODUCT STUDIO</p><h2>SẢN PHẨM</h2></div></div>
+          <form class="admin-product-form" id="admin-product-form">
+            <input type="hidden" id="admin-product-id">
+            <label>MÃ SẢN PHẨM<input id="admin-product-code" maxlength="32" placeholder="XT-06" required></label>
+            <label>TÊN SẢN PHẨM<input id="admin-product-name" maxlength="120" required></label>
+            <label>DANH MỤC<select id="admin-product-category" required><option value="T-SHIRTS">T-SHIRTS</option><option value="WAFFLE">WAFFLE</option><option value="HOODIES">HOODIES</option><option value="PANTS">PANTS</option><option value="DENIM">DENIM</option></select></label>
+            <label>GIÁ (VND)<input id="admin-product-price" type="number" min="0" step="1000" required></label>
+            <label>SIZE, CÁCH NHAU BẰNG DẤU PHẨY<input id="admin-product-sizes" placeholder="S, M, L, XL" required></label>
+            <label>TỒN KHO THEO SIZE · JSON<input id="admin-product-stock" placeholder='{"S": 5, "M": 8}' required></label>
+            <label>MÀU · JSON<input id="admin-product-colors" placeholder='[{"name":"Ink","hex":"#191a18"}]' required></label>
+            <label>ART FALLBACK<select id="admin-product-art"><option value="tee">Tee</option><option value="shirt">Shirt</option><option value="trouser">Trouser</option><option value="hoodie">Hoodie</option></select></label>
+            <label>ẢNH SẢN PHẨM<input id="admin-product-image" type="url" placeholder="https://…"></label>
+            <label>HOẶC TẢI ẢNH<input id="admin-product-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <label class="admin-product-description">MÔ TẢ<textarea id="admin-product-description" rows="3" maxlength="1000"></textarea></label>
+            <label class="admin-active-toggle"><input id="admin-product-active" type="checkbox" checked> ĐANG HIỂN THỊ</label>
+            <div class="admin-product-actions"><button type="submit" class="button button-black">LƯU SẢN PHẨM <span aria-hidden="true">↗</span></button><button type="button" class="button" id="admin-product-reset">XÓA FORM</button></div>
+          </form><p class="admin-status" id="admin-product-status" role="status" aria-live="polite"></p><div class="admin-products" id="admin-products"></div>
+        </section>
+      </div>
+    </section>
   </main>
 
     <footer class="site-footer" id="footer">
@@ -225,7 +255,7 @@
           </form>
           <p class="form-note" id="newsletter-status" aria-live="polite">Form minh họa, chưa gửi/lưu email.</p>
         </div>
-        <div class="footer-column"><p class="footer-label">NAVIGATE</p><a href="#shop">Tìm kiếm sản phẩm</a><a href="#about">Giới thiệu Xuan Tin</a><a href="#lookbook">Lookbook</a><button type="button" data-open="account">Đăng nhập</button></div>
+        <div class="footer-column"><p class="footer-label">NAVIGATE</p><a href="#shop">Tìm kiếm sản phẩm</a><a href="#about">Giới thiệu Xuan Tin</a><a href="#lookbook">Lookbook</a><button type="button" data-open="account">Đăng nhập</button><a href="#admin">Quản trị cửa hàng</a></div>
         <div class="footer-column"><p class="footer-label">CUSTOMER CARE</p><button type="button" data-info="Shop nhận yêu cầu giao hàng toàn quốc. Phí giao và thời gian dự kiến được báo theo địa chỉ, gói hàng và tuyến vận chuyển qua Zalo trước khi bạn xác nhận; website không thu tiền.">Vận chuyển</button><button type="button" data-info="Shop nhận yêu cầu đổi trong khoảng 3–5 ngày tùy khu vực. Sản phẩm cần nguyên vẹn 100% như lúc shop gửi; shop chịu phí gửi trả. Nhắn Zalo sớm sau khi nhận để xác nhận thời hạn và hướng dẫn áp dụng.">Đổi trả</button><button type="button" data-info="Bảng số đo và size thật chưa được cung cấp. Vui lòng hỏi shop qua Zalo trước khi chọn size; catalog hiện tại vẫn dùng size và hình minh họa.">Size guide</button><button type="button" data-info="Website không lưu thông tin bạn nhập trong form yêu cầu. Khi bấm nút, nội dung được chép vào clipboard và Zalo được mở; chỉ khi bạn tự dán và gửi thì thông tin mới được chuyển cho shop qua Zalo.">Quyền riêng tư</button><button type="button" data-info="Shop nhận COD hoặc chuyển khoản. Shop sẽ xác nhận lựa chọn và hướng dẫn thanh toán trong Zalo sau khi kiểm tra sản phẩm, giá và phí giao. Website không thu tiền; yêu cầu chưa phải đơn đã chốt.">Thanh toán</button></div>
         <div class="footer-column"><p class="footer-label">FOLLOW THE DROP</p><div class="footer-social-row" role="group" aria-label="Mạng xã hội và liên hệ Xuan Tin">
           <a class="footer-social-icon" href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram @_xuantinnn" title="Instagram @_xuantinnn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/></svg></a>
@@ -234,26 +264,27 @@
           <a class="footer-social-icon" href="tel:0981959963" aria-label="Gọi 0981 959 963" title="Gọi 0981 959 963"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.1 3.5 10 7.7 8.2 10a15 15 0 0 0 5.8 5.8l2.3-1.8 4.2 2.9-.7 3.5a2 2 0 0 1-2.2 1.6C9.6 20.8 3.2 14.4 2 6.4A2 2 0 0 1 3.6 4.2l3.5-.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div><a class="footer-back-top" href="#top">Lên đầu trang ↑</a></div>
       </div>
-      <div class="footer-bottom"><span>© 2026 XUAN TIN · BẢN DEMO</span><span>MADE FOR YOUR EVERYDAY</span><span>VIET NAM · UTC+7</span></div>
+      <div class="footer-bottom"><span id="footer-store-state">© 2026 XUAN TIN · BẢN DEMO</span><span>MADE FOR YOUR EVERYDAY</span><span>VIET NAM · UTC+7</span></div>
     </footer>
   <div class="overlay" id="overlay" hidden></div>
 
   <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-modal="true" role="dialog" hidden>
-    <div class="drawer-head"><div><p class="eyebrow">XUAN TIN / DEMO CART</p><h2 id="cart-title">GIỎ HÀNG <span id="drawer-count">(0)</span></h2></div><button type="button" class="close-button" data-close aria-label="Đóng giỏ hàng">×</button></div>
+    <div class="drawer-head"><div><p class="eyebrow">XUAN TIN / STORE BAG</p><h2 id="cart-title">GIỎ HÀNG <span id="drawer-count">(0)</span></h2></div><button type="button" class="close-button" data-close aria-label="Đóng giỏ hàng">×</button></div>
     <div class="cart-items" id="cart-items"></div>
     <div class="cart-empty" id="cart-empty"><span class="empty-mark">XT</span><p>Giỏ hàng đang trống.</p><a href="#shop" class="button button-black" data-close>KHÁM PHÁ CATALOG <span aria-hidden="true">↘</span></a></div>
     <div class="drawer-foot" id="drawer-foot" hidden>
-      <div class="cart-total"><span>TỔNG THAM KHẢO · GIÁ DEMO</span><strong id="cart-total">0 ₫</strong></div>
-      <p class="demo-disclaimer">Catalog và giá hiện là demo. Yêu cầu sẽ mở Zalo để shop xác nhận mẫu, giá, phí giao hàng và thanh toán; chưa phải đơn đã chốt.</p>
+      <div class="cart-total"><span id="cart-total-label">TỔNG THAM KHẢO · GIÁ DEMO</span><strong id="cart-total">0 ₫</strong></div>
+      <p class="demo-disclaimer" id="cart-disclaimer">Sản phẩm và giá đang minh họa. Hãy nhắn shop xác nhận trước khi đặt.</p>
       <div class="drawer-contact" aria-label="Liên hệ Xuan Tin"><span>CẦN HỎI THÊM?</span><a href="https://zalo.me/0981959963" target="_blank" rel="noopener noreferrer">Zalo</a><a href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a><a href="tel:0981959963">Gọi shop</a></div>
-      <button type="button" class="button button-black button-wide" id="begin-order">GỬI YÊU CẦU QUA ZALO <span aria-hidden="true">↗</span></button>
+      <button type="button" class="button button-black button-wide" id="begin-order">TIẾN HÀNH ĐẶT HÀNG <span aria-hidden="true">↗</span></button>
     </div>
   </aside>
 
   <section class="dialog-panel order-panel" id="order-panel" role="dialog" aria-modal="true" aria-labelledby="order-title" hidden>
-    <div class="dialog-top"><p class="eyebrow">XUAN TIN / ORDER REQUEST</p><button type="button" class="close-button" data-close aria-label="Đóng yêu cầu đặt hàng">×</button></div>
+    <div class="dialog-top"><p class="eyebrow" id="order-dialog-eyebrow">XUAN TIN / CHECKOUT</p><button type="button" class="close-button" data-close aria-label="Đóng đặt hàng">×</button></div>
     <h2 id="order-title">GỬI YÊU CẦU<br><em>ĐẶT HÀNG.</em></h2>
-    <p class="order-intro">Điền thông tin liên hệ. Nội dung sẽ được chép để bạn tự gửi cho shop qua Zalo.</p>
+    <p class="order-intro" id="order-intro">Điền thông tin nhận hàng. Shop xác nhận đơn và phí vận chuyển trước khi gửi.</p>
+    <p class="order-auth-note" id="order-auth-note" hidden>Bạn cần đăng nhập bằng số điện thoại đã xác thực để tạo đơn thật. <button type="button" data-open="account">Đăng nhập bằng SMS</button></p>
     <div class="order-summary" id="order-summary" aria-label="Sản phẩm trong yêu cầu"></div>
     <form class="order-form" id="order-form" novalidate>
       <label for="order-name">HỌ TÊN</label>
@@ -267,17 +298,18 @@
       <select id="order-payment" name="payment" required>
         <option value="" selected disabled>Chọn phương thức</option>
         <option value="COD">COD · thanh toán khi nhận hàng</option>
-        <option value="Chuyển khoản">Chuyển khoản · shop xác nhận qua Zalo</option>
+        <option value="BANK_TRANSFER">Chuyển khoản ngân hàng · shop xác nhận qua Zalo</option>
       </select>
       <label for="order-note">GHI CHÚ <span>(KHÔNG BẮT BUỘC)</span></label>
       <textarea id="order-note" name="note" rows="2" maxlength="240" placeholder="Khung giờ nhận hàng hoặc lưu ý khác"></textarea>
-      <label class="order-confirm"><input id="order-confirm" type="checkbox" required><span>Mình hiểu đây là yêu cầu tham khảo. Shop cần xác nhận hàng, giá, phí giao và điều kiện đổi/trả trước khi chốt.</span></label>
-      <button class="button button-black button-wide" type="submit">SAO CHÉP &amp; MỞ ZALO <span aria-hidden="true">↗</span></button>
+      <label class="order-confirm"><input id="order-confirm" type="checkbox" required><span>Mình đã kiểm tra thông tin nhận hàng. Shop sẽ xác nhận hàng và phí giao trước khi xử lý đơn.</span></label>
+      <button class="button button-black button-wide" type="submit" id="order-submit">GỬI YÊU CẦU QUA ZALO <span aria-hidden="true">↗</span></button>
     </form>
     <p class="order-status" id="order-status" role="status" aria-live="polite"></p>
     <p class="order-zalo-link-wrap"><a class="order-zalo-link" href="https://zalo.me/0981959963" target="_blank" rel="noopener noreferrer">Mở chat Zalo với Xuan Tin ↗</a></p>
     <textarea class="order-message-fallback" id="order-message-fallback" aria-label="Nội dung tin nhắn đặt hàng để sao chép thủ công" readonly hidden></textarea>
-    <p class="order-caveat">Website không lưu thông tin trong form. Zalo chỉ nhận thông tin nếu bạn tự dán và gửi tin nhắn. Sản phẩm/giá đang hiển thị là minh họa, chưa phải hàng bán.</p>
+    <div class="order-success" id="order-success" hidden><p class="eyebrow">XUAN TIN / ORDER RECEIVED</p><h3>ĐÃ GỬI<br><em>YÊU CẦU.</em></h3><p>Mã đơn của bạn</p><strong id="order-success-code"></strong><p>Shop sẽ xác nhận hàng và phí giao qua Zalo trước khi chốt.</p><a class="button button-black button-wide" id="order-success-zalo" href="https://zalo.me/0981959963" target="_blank" rel="noopener noreferrer">NHẮN XÁC NHẬN QUA ZALO <span aria-hidden="true">↗</span></a><button type="button" class="order-success-close" data-close>TIẾP TỤC MUA SẮM</button></div>
+    <p class="order-caveat" id="order-caveat">Nếu chưa kết nối database hoặc giỏ có mẫu minh họa, website sẽ tạo tin nhắn để bạn tự gửi shop qua Zalo; đó chưa phải đơn đã chốt.</p>
   </section>
 
   <section class="dialog-panel search-panel" id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
@@ -307,7 +339,7 @@
         <p class="auth-error" id="phone-error" role="alert" hidden>Số điện thoại không hợp lệ. Vui lòng nhập đúng số điện thoại di động Việt Nam (10 chữ số).</p>
         <button class="button button-black button-wide" id="phone-continue" type="submit" disabled>TIẾP TỤC <span aria-hidden="true">→</span></button>
       </form>
-      <p class="account-demo-note">Bản demo · Không gửi SMS hoặc lưu số điện thoại. Mã thử nghiệm: <strong>123456</strong></p>
+      <p class="account-demo-note" id="account-login-note">Bản demo · Không gửi SMS hoặc lưu số điện thoại. Mã thử nghiệm: <strong>123456</strong></p>
       <div class="account-card-footer"><button type="button" data-close>Quay lại và tiếp tục mua hàng</button></div>
     </section>
     <section class="account-step" id="account-otp-step" hidden>
@@ -318,10 +350,10 @@
       <form class="account-form" id="otp-form" novalidate>
         <label for="login-otp">MÃ XÁC NHẬN</label>
         <div class="phone-field otp-field" id="otp-field"><input id="login-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-describedby="otp-error" aria-invalid="false"></div>
-        <p class="auth-error" id="otp-error" role="alert" hidden>Mã chưa đúng. Hãy nhập mã demo 123456.</p>
+        <p class="auth-error" id="otp-error" role="alert" hidden>Mã xác nhận chưa đúng. Vui lòng thử lại.</p>
         <button class="button button-black button-wide" id="otp-continue" type="submit" disabled>XÁC NHẬN <span aria-hidden="true">→</span></button>
       </form>
-      <p class="account-demo-note">Mã demo để thử đăng nhập: <strong>123456</strong></p>
+      <p class="account-demo-note" id="otp-demo-note">Mã demo để thử đăng nhập: <strong>123456</strong></p>
       <div class="account-card-footer account-card-actions"><button type="button" id="change-phone">ĐỔI SỐ ĐIỆN THOẠI</button><button type="button" data-close>Quay lại và tiếp tục mua hàng</button></div>
     </section>
     <section class="account-step" id="account-logged-step" hidden>
@@ -330,7 +362,8 @@
       <h3>CHÀO BẠN.</h3>
       <p class="account-copy">Bạn đang đăng nhập bằng số điện thoại:</p>
       <p class="account-phone-display" id="account-phone-display"></p>
-      <p class="account-demo-note">Trạng thái đăng nhập chỉ tồn tại trong phiên demo hiện tại.</p>
+      <p class="account-demo-note" id="account-state-note">Phiên đăng nhập được Supabase lưu an toàn trên thiết bị này.</p>
+      <div class="account-orders"><div class="account-orders-head"><p class="eyebrow">ORDER HISTORY</p><button type="button" id="account-orders-refresh">LÀM MỚI</button></div><div id="account-orders-list" aria-live="polite"><p>Đăng nhập để xem lịch sử đơn hàng.</p></div></div>
       <button class="button button-black button-wide account-logout" type="button" id="account-logout">ĐĂNG XUẤT <span aria-hidden="true">↗</span></button>
       <div class="account-card-footer"><button type="button" data-close>Quay lại và tiếp tục mua hàng</button></div>
     </section>
