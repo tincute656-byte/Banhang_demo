@@ -99,6 +99,7 @@ function openPanel(panel) {
   overlay.hidden = false;
   overlay.classList.remove("is-visible");
   document.body.classList.add("panel-open");
+  document.body.classList.toggle("account-open", panel.id === "account-panel");
   requestAnimationFrame(() => {
     if (activePanel !== panel) return;
     panel.classList.add("is-visible");
@@ -117,7 +118,7 @@ function closePanel() {
   if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
   window.setTimeout(() => {
     if (activePanel !== closingPanel) closingPanel.hidden = true;
-    if (!activePanel) overlay.hidden = true;
+    if (!activePanel) { overlay.hidden = true; document.body.classList.remove("account-open"); }
   }, 520);
 }
 overlay.addEventListener("click", closePanel);
@@ -265,11 +266,141 @@ document.querySelector("#copy-order").addEventListener("click", async () => {
   catch { status.textContent = text; }
 });
 
+const accountPanel = document.querySelector("#account-panel");
+const accountSteps = [...accountPanel.querySelectorAll(".account-step")];
+const phoneForm = document.querySelector("#phone-login-form");
+const phoneInput = document.querySelector("#login-phone");
+const phoneField = document.querySelector("#phone-field");
+const phoneError = document.querySelector("#phone-error");
+const phoneContinue = document.querySelector("#phone-continue");
+const otpForm = document.querySelector("#otp-form");
+const otpInput = document.querySelector("#login-otp");
+const otpField = document.querySelector("#otp-field");
+const otpError = document.querySelector("#otp-error");
+const otpContinue = document.querySelector("#otp-continue");
+const authProviderNote = document.querySelector("#auth-provider-note");
+let pendingPhone = "";
+let accountPhone = "";
+let phoneTouched = false;
+const vietnameseMobilePattern = /^(?:\+84|84|0)(?:3[2-9]|5[25689]|7[06-9]|8[1-9]|9[0-46-9])\d{7}$/;
+
+function getPhoneValue() {
+  const clean = phoneInput.value.replace(/[\s-]/g, "");
+  if (clean !== phoneInput.value) phoneInput.value = clean;
+  return clean;
+}
+function isValidVietnamesePhone(value) { return vietnameseMobilePattern.test(value); }
+function toNationalPhone(value) {
+  if (value.startsWith("+84")) return `0${value.slice(3)}`;
+  if (value.startsWith("84")) return `0${value.slice(2)}`;
+  return value;
+}
+function maskPhone(value) { return value.replace(/^(\d{3})\d{4}(\d{3})$/, "$1****$2"); }
+function showAccountStep(stepId) {
+  accountSteps.forEach((step) => { step.hidden = step.id !== stepId; step.classList.remove("is-entering"); });
+  const activeStep = accountSteps.find((step) => step.id === stepId);
+  if (activeStep) requestAnimationFrame(() => {
+    if (activeStep.hidden) return;
+    activeStep.classList.add("is-entering");
+    activeStep.addEventListener("animationend", () => activeStep.classList.remove("is-entering"), { once: true });
+  });
+}
+function updateAccountHeader() {
+  const label = accountPhone ? maskPhone(accountPhone).replace("****", " ••• ") : "ĐĂNG NHẬP";
+  document.querySelectorAll("[data-account-label]").forEach((element) => { element.textContent = label; });
+  document.querySelectorAll("[data-open='account']").forEach((button) => {
+    button.setAttribute("aria-label", accountPhone ? `Tài khoản ${label}` : "Đăng nhập");
+  });
+}
+function updatePhoneValidation() {
+  const value = getPhoneValue();
+  const valid = isValidVietnamesePhone(value);
+  const showError = phoneTouched && !valid;
+  phoneContinue.disabled = !valid;
+  phoneField.classList.toggle("is-invalid", showError);
+  phoneInput.setAttribute("aria-invalid", String(showError));
+  phoneError.hidden = !showError;
+  return valid;
+}
+function resetPhoneError() {
+  phoneTouched = false;
+  phoneField.classList.remove("is-invalid");
+  phoneInput.setAttribute("aria-invalid", "false");
+  phoneError.hidden = true;
+  updatePhoneValidation();
+}
+document.querySelectorAll("[data-provider-demo]").forEach((button) => button.addEventListener("click", () => {
+  authProviderNote.hidden = false;
+}));
+phoneInput.addEventListener("input", () => {
+  const value = getPhoneValue();
+  if (value.length >= 3) phoneTouched = true;
+  updatePhoneValidation();
+});
+phoneInput.addEventListener("blur", () => { phoneTouched = true; updatePhoneValidation(); });
+phoneForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  phoneTouched = true;
+  if (!updatePhoneValidation()) { phoneInput.focus(); return; }
+  pendingPhone = toNationalPhone(getPhoneValue());
+  document.querySelector("#otp-destination").textContent = maskPhone(pendingPhone);
+  otpInput.value = "";
+  otpContinue.disabled = true;
+  otpError.hidden = true;
+  otpInput.setAttribute("aria-invalid", "false");
+  otpField.classList.remove("is-invalid");
+  showAccountStep("account-otp-step");
+  requestAnimationFrame(() => otpInput.focus({ preventScroll: true }));
+});
+otpInput.addEventListener("input", () => {
+  const digits = otpInput.value.replace(/\D/g, "").slice(0, 6);
+  if (digits !== otpInput.value) otpInput.value = digits;
+  otpContinue.disabled = digits.length !== 6;
+  otpError.hidden = true;
+  otpField.classList.remove("is-invalid");
+  otpInput.setAttribute("aria-invalid", "false");
+});
+otpForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (otpInput.value !== "123456") {
+    otpError.hidden = false;
+    otpField.classList.add("is-invalid");
+    otpInput.setAttribute("aria-invalid", "true");
+    otpInput.focus();
+    return;
+  }
+  accountPhone = pendingPhone;
+  document.querySelector("#account-phone-display").textContent = accountPhone;
+  updateAccountHeader();
+  showAccountStep("account-logged-step");
+});
+document.querySelector("#change-phone").addEventListener("click", () => {
+  pendingPhone = "";
+  resetPhoneError();
+  showAccountStep("account-login-step");
+  requestAnimationFrame(() => phoneInput.focus({ preventScroll: true }));
+});
+document.querySelector("#account-logout").addEventListener("click", () => {
+  accountPhone = "";
+  pendingPhone = "";
+  phoneInput.value = "";
+  resetPhoneError();
+  updateAccountHeader();
+  showAccountStep("account-login-step");
+  requestAnimationFrame(() => phoneInput.focus({ preventScroll: true }));
+});
+updateAccountHeader();
+
 document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => {
   const kind = button.dataset.open;
   if (kind === "cart") { updateBag(); openPanel(cartDrawer); }
   if (kind === "search") openPanel(document.querySelector("#search-panel"));
-  if (kind === "account") openPanel(document.querySelector("#account-panel"));
+  if (kind === "account") {
+    closeMenu();
+    authProviderNote.hidden = true;
+    showAccountStep(accountPhone ? "account-logged-step" : (pendingPhone ? "account-otp-step" : "account-login-step"));
+    openPanel(accountPanel);
+  }
 }));
 document.querySelector("#search-input").addEventListener("input", (event) => {
   const query = event.target.value.trim().toLocaleLowerCase("vi");

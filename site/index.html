@@ -28,6 +28,7 @@
         <a href="#shop">SHOP</a>
         <a href="#lookbook">CAMPAIGN</a>
         <a href="#about">ABOUT</a>
+        <button type="button" class="nav-account-trigger" data-open="account" aria-controls="account-panel" aria-label="Đăng nhập"><span data-account-label>ĐĂNG NHẬP</span></button>
         <button type="button" class="nav-cart-trigger" data-open="cart" aria-controls="cart-drawer" aria-label="Mở giỏ hàng, 0 sản phẩm">GIỎ HÀNG <span class="nav-cart-count" id="nav-cart-count">0</span><span aria-hidden="true">↗</span></button>
         <div class="nav-social-links" aria-label="Kết nối với Xuan Tin">
           <a href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
@@ -42,7 +43,7 @@
       </a>
       <div class="header-tools" aria-label="Tiện ích cửa hàng">
         <button type="button" class="header-link" data-open="search">TÌM KIẾM</button>
-        <button type="button" class="header-link account-link" data-open="account">TÀI KHOẢN</button>
+        <button type="button" class="header-link account-link" data-open="account" aria-controls="account-panel" aria-label="Đăng nhập"><span data-account-label>ĐĂNG NHẬP</span></button>
         <button type="button" class="header-link cart-trigger" data-open="cart" aria-label="Mở giỏ hàng, 0 sản phẩm">GIỎ HÀNG <span class="cart-count" id="cart-count">0</span><span aria-hidden="true">↗</span></button>
       </div>
     </div>
@@ -141,7 +142,12 @@
     </section>
 
     <section class="service-strip page-shell" aria-label="Thông tin cửa hàng">
-      <div data-reveal><span class="service-number">01</span><h3>Đặt theo nhịp của bạn</h3><p>Nhắn shop để hỏi thông tin và cập nhật mẫu mới.</p><div class="contact-actions"><a href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://zalo.me/0981959963" target="_blank" rel="noopener noreferrer">Zalo ↗</a><a href="tel:0981959963">Gọi 0981 959 963</a></div></div>
+      <div data-reveal><span class="service-number">01</span><h3>Đặt theo nhịp của bạn</h3><p>Nhắn shop để hỏi thông tin và cập nhật mẫu mới.</p><div class="contact-actions" role="group" aria-label="Liên hệ và theo dõi Xuan Tin">
+        <a href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@xun.tn754?_r=1&amp;_t=ZS-9BtB8FHNjE2" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.9 8.4a8 8 0 0 1-4.7-1.5v8a5.7 5.7 0 1 1-5-5.65v3.4a2.35 2.35 0 1 0 1.7 2.25V2.8h3.5c.18 2.55 2 4.5 4.5 4.85v.75Z"/></svg></a>
+        <a href="https://zalo.me/0981959963" target="_blank" rel="noopener noreferrer" title="Zalo: 0981 959 963" aria-label="Zalo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v10.6a2.5 2.5 0 0 1-2.5 2.5h-8l-5.8 2v-2H5a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 5 3.5Z"/><text x="12" y="13.7" fill="#fff" font-family="Arial,sans-serif" font-size="6.3" font-weight="700" text-anchor="middle">Zalo</text></svg></a>
+        <a href="tel:0981959963" target="_blank" rel="noopener noreferrer" title="Gọi 0981 959 963" aria-label="Gọi 0981 959 963"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.1 3.5 10 7.7 8.2 10a15 15 0 0 0 5.8 5.8l2.3-1.8 4.2 2.9-.7 3.5a2 2 0 0 1-2.2 1.6C9.6 20.8 3.2 14.4 2 6.4A2 2 0 0 1 3.6 4.2l3.5-.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div></div>
       <div data-reveal><span class="service-number">02</span><h3>Chọn đúng size</h3><p>Size guide và thông tin form sẽ được thêm từ catalog thật.</p></div>
       <div data-reveal><span class="service-number">03</span><h3>Shop local, chất riêng</h3><p>Xuan Tin — ý tưởng thương hiệu thời trang thường ngày dành cho nam và nữ.</p></div>
     </section>
@@ -160,7 +166,7 @@
           </form>
           <p class="form-note" id="newsletter-status" aria-live="polite">Form minh họa, chưa gửi/lưu email.</p>
         </div>
-        <div class="footer-column"><p class="footer-label">NAVIGATE</p><a href="#shop">Tìm kiếm sản phẩm</a><a href="#about">Giới thiệu Xuan Tin</a><a href="#lookbook">Lookbook</a><button type="button" data-info="Tài khoản sẽ được kết nối khi shop có hệ thống bán hàng.">Tài khoản</button></div>
+        <div class="footer-column"><p class="footer-label">NAVIGATE</p><a href="#shop">Tìm kiếm sản phẩm</a><a href="#about">Giới thiệu Xuan Tin</a><a href="#lookbook">Lookbook</a><button type="button" data-open="account">Đăng nhập</button></div>
         <div class="footer-column"><p class="footer-label">CUSTOMER CARE</p><button type="button" data-info="Chính sách vận chuyển sẽ được cập nhật khi shop xác nhận cách giao hàng.">Vận chuyển</button><button type="button" data-info="Chính sách đổi trả sẽ được bổ sung từ thông tin chính thức của shop.">Đổi trả</button><button type="button" data-info="Bảng size và thông tin sản phẩm thật đang chờ shop cung cấp.">Size guide</button><button type="button" data-info="Trang này đang là bản demo giao diện.">Điều khoản &amp; quyền riêng tư</button></div>
         <div class="footer-column"><p class="footer-label">FOLLOW THE DROP</p><div class="footer-social-row" role="group" aria-label="Mạng xã hội và liên hệ Xuan Tin">
           <a class="footer-social-icon" href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram @_xuantinnn" title="Instagram @_xuantinnn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.7" cy="6.5" r="1.15" fill="currentColor"/></svg></a>
@@ -195,11 +201,53 @@
     <div class="search-results" id="search-results"></div>
   </section>
 
-  <section class="dialog-panel account-panel" id="account-panel" role="dialog" aria-modal="true" aria-labelledby="account-title" hidden>
-    <div class="dialog-top"><p class="eyebrow">XUAN TIN / ACCOUNT</p><button type="button" class="close-button" data-close aria-label="Đóng thông tin tài khoản">×</button></div>
-    <h2 id="account-title">HẸN BẠN<br><em>SỚM NHÉ.</em></h2>
-    <p>Tài khoản khách hàng chưa được kết nối trong bản demo. Chức năng này sẽ thêm sau khi shop chọn nền tảng bán hàng.</p>
-    <button type="button" class="button button-black" data-close>ĐÃ HIỂU <span aria-hidden="true">↗</span></button>
+  <section class="dialog-panel account-panel" id="account-panel" role="dialog" aria-modal="true" aria-labelledby="account-dialog-label" hidden>
+    <h2 class="visually-hidden" id="account-dialog-label">Đăng nhập Xuan Tin</h2>
+    <div class="dialog-top"><p class="eyebrow">XUAN TIN / ACCOUNT</p><button type="button" class="close-button" data-close aria-label="Đóng đăng nhập">×</button></div>
+    <section class="account-step" id="account-login-step">
+      <div class="account-brand"><img src="assets/xuan-tin-logo.svg" alt=""><span>XUAN TIN</span></div>
+      <p class="account-overline">MEMBER ACCESS / 001</p>
+      <h3>ĐĂNG NHẬP</h3>
+      <p class="account-copy">Dùng số điện thoại Việt Nam để tiếp tục và lưu lại nhịp riêng của bạn.</p>
+      <div class="account-social" aria-label="Đăng nhập nhanh">
+        <button class="account-social-google" type="button" data-provider-demo="Google"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/><path fill="#FF3D00" d="M24 44c5.4 0 9.9-1.8 13.2-4.8l-6.7-5.1c-1.8 1.2-4 2-6.5 2-5 0-9.2-3.4-10.7-8H6.4v5.3A20 20 0 0 0 24 44Z"/><path fill="#4CAF50" d="M13.3 28.1a12 12 0 0 1 0-8.2v-5.3H6.4a20 20 0 0 0 0 18.8l6.9-5.3Z"/><path fill="#1976D2" d="M24 12c2.9 0 5.5 1 7.5 3l5.7-5.7A19.1 19.1 0 0 0 24 4 20 20 0 0 0 6.4 14.6l6.9 5.3C14.8 15.4 19 12 24 12Z"/></svg><span>Tiếp tục với Google</span></button>
+        <button class="account-social-apple" type="button" data-provider-demo="Apple"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.7 12.8c0-2.2 1.8-3.2 1.9-3.3a4.2 4.2 0 0 0-3.3-1.8c-1.4-.2-2.7.8-3.4.8-.7 0-1.8-.8-3-.8a4.4 4.4 0 0 0-3.7 2.3c-1.6 2.8-.4 7 1.1 9.3.8 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.9-.7s1.8.7 3 .7c1.2 0 1.9-1.1 2.6-2.3.9-1.3 1.2-2.6 1.2-2.7-.1 0-2.3-.9-2.3-3.7ZM14.5 6.3a4.1 4.1 0 0 0 1-2.9 4.2 4.2 0 0 0-2.8 1.4 3.8 3.8 0 0 0-1 2.8 3.5 3.5 0 0 0 2.8-1.3Z"/></svg><span>Tiếp tục với Apple</span></button>
+      </div>
+      <div class="account-divider"><span>Hoặc</span></div>
+      <p class="auth-provider-note" id="auth-provider-note" role="status" hidden>Đăng nhập Google và Apple chưa được kết nối trong bản demo.</p>
+      <form class="account-form" id="phone-login-form" novalidate>
+        <label for="login-phone">SỐ ĐIỆN THOẠI</label>
+        <div class="phone-field" id="phone-field"><span class="phone-prefix" aria-hidden="true">VN</span><input id="login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Nhập số điện thoại" aria-describedby="phone-error" aria-invalid="false"></div>
+        <p class="auth-error" id="phone-error" role="alert" hidden>Số điện thoại không hợp lệ. Vui lòng nhập đúng số điện thoại di động Việt Nam (10 chữ số).</p>
+        <button class="button button-black button-wide" id="phone-continue" type="submit" disabled>TIẾP TỤC <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="account-demo-note">Bản demo · Không gửi SMS hoặc lưu số điện thoại. Mã thử nghiệm: <strong>123456</strong></p>
+      <div class="account-card-footer"><button type="button" data-close>Quay lại và tiếp tục mua hàng</button></div>
+    </section>
+    <section class="account-step" id="account-otp-step" hidden>
+      <div class="account-brand"><img src="assets/xuan-tin-logo.svg" alt=""><span>XUAN TIN</span></div>
+      <p class="account-overline">SECURE CHECK / 002</p>
+      <h3 id="otp-title">NHẬP MÃ XÁC NHẬN</h3>
+      <p class="account-copy">Nhập mã xác nhận đã gửi tới <strong id="otp-destination"></strong>.</p>
+      <form class="account-form" id="otp-form" novalidate>
+        <label for="login-otp">MÃ XÁC NHẬN</label>
+        <div class="phone-field otp-field" id="otp-field"><input id="login-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-describedby="otp-error" aria-invalid="false"></div>
+        <p class="auth-error" id="otp-error" role="alert" hidden>Mã chưa đúng. Hãy nhập mã demo 123456.</p>
+        <button class="button button-black button-wide" id="otp-continue" type="submit" disabled>XÁC NHẬN <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="account-demo-note">Mã demo để thử đăng nhập: <strong>123456</strong></p>
+      <div class="account-card-footer account-card-actions"><button type="button" id="change-phone">ĐỔI SỐ ĐIỆN THOẠI</button><button type="button" data-close>Quay lại và tiếp tục mua hàng</button></div>
+    </section>
+    <section class="account-step" id="account-logged-step" hidden>
+      <div class="account-brand"><img src="assets/xuan-tin-logo.svg" alt=""><span>XUAN TIN</span></div>
+      <p class="account-overline">YOUR ACCOUNT / ACTIVE</p>
+      <h3>CHÀO BẠN.</h3>
+      <p class="account-copy">Bạn đang đăng nhập bằng số điện thoại:</p>
+      <p class="account-phone-display" id="account-phone-display"></p>
+      <p class="account-demo-note">Trạng thái đăng nhập chỉ tồn tại trong phiên demo hiện tại.</p>
+      <button class="button button-black button-wide account-logout" type="button" id="account-logout">ĐĂNG XUẤT <span aria-hidden="true">↗</span></button>
+      <div class="account-card-footer"><button type="button" data-close>Quay lại và tiếp tục mua hàng</button></div>
+    </section>
   </section>
 
   <section class="dialog-panel quickview-panel" id="quickview-panel" role="dialog" aria-modal="true" aria-labelledby="quickview-title" hidden>
