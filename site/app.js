@@ -1,0 +1,506 @@
+document.documentElement.classList.add("js");
+
+const products = [
+  { id: "xt-01", name: "Relaxed Tee", type: "top", gender: "unisex", note: "ÁO TEE · FORM RỘNG", price: 420000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Ink", hex: "#191a18" }, { name: "Chalk", hex: "#e5e0d6" }, { name: "Stone", hex: "#77746c" }], art: "tee", description: "Một dáng tee demo để phối cùng nhịp thường ngày. Tên mẫu, màu và giá chỉ minh họa." },
+  { id: "xt-02", name: "Boxy Studio Shirt", type: "top", gender: "unisex", note: "SƠ MI · DEMO LOOK", price: 590000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Cloud", hex: "#dedbd2" }, { name: "Ink", hex: "#222321" }, { name: "Dust", hex: "#a38e81" }], art: "shirt", description: "Một sơ mi phom hộp trong catalog mẫu. Thông tin sản phẩm thật sẽ được cập nhật sau." },
+  { id: "xt-03", name: "Wide Routine Trouser", type: "bottom", gender: "unisex", note: "QUẦN ỐNG RỘNG · DEMO LOOK", price: 720000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Graphite", hex: "#42433f" }, { name: "Moss", hex: "#74766c" }, { name: "Ink", hex: "#191a18" }], art: "trouser", description: "Minh họa quần ống rộng cho bản demo. Chưa có bảng size hoặc chất liệu thật." },
+  { id: "xt-04", name: "After Hours Hoodie", type: "top", gender: "unisex", note: "HOODIE · DEMO LOOK", price: 890000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Night", hex: "#242624" }, { name: "Ash", hex: "#a7a39a" }, { name: "Bordeaux", hex: "#603d3e" }], art: "hoodie", description: "Một hoodie demo để thử chức năng chọn size và giỏ hàng. Tên và giá chưa phải catalog bán thật." },
+];
+
+const lookbookItems = [
+  { src: "assets/lookbook/scene-01.svg", alt: "Minh họa look streetwear trong không gian bê tông", title: "THE CITY / AFTER SIX" },
+  { src: "assets/lookbook/scene-02.svg", alt: "Minh họa áo khoác layer trên nền studio tối", title: "SOFT / STRUCTURE" },
+  { src: "assets/lookbook/scene-03.svg", alt: "Minh họa trang phục tối giản trên nền đỏ gạch", title: "OFF / ROUTINE" },
+  { src: "assets/lookbook/scene-04.svg", alt: "Minh họa hai outfit thường ngày trên phố", title: "SAME / STREET" },
+];
+
+const formatPrice = (amount) => new Intl.NumberFormat("vi-VN").format(amount) + " ₫";
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+
+function garmentSvg(product, view = "front", compact = false) {
+  const back = view === "back";
+  const art = product.art;
+  const color = "var(--garment-color, " + product.colors[0].hex + ")";
+  const common = `fill="${color}" stroke="#111210" stroke-width="5" stroke-linejoin="round"`;
+  let shape = "";
+  if (art === "tee") {
+    shape = back
+      ? `<path d="M160 121 93 151 35 224l69 48 45-49v240h206V223l44 49 69-48-58-73-67-31c-20 49-49 73-91 73s-72-24-92-72Z" ${common}/><path d="M160 121c20 49 50 73 92 73s71-24 91-73M148 238v208m230-208v208" fill="none" stroke="#f7f4ec" stroke-opacity=".3" stroke-width="5"/>`
+      : `<path d="M160 121 93 151 35 224l69 48 45-49v240h206V223l44 49 69-48-58-73-67-31c-20 49-49 73-91 73s-72-24-92-72Z" ${common}/><path d="M160 121c20 49 50 73 92 73s71-24 91-73m-209 141v193m230-193v193" fill="none" stroke="#eee9dd" stroke-opacity=".43" stroke-width="5"/><path d="m228 267 26 27m0-27-26 27m39-24h23m-11 0v31" stroke="#c6ca88" stroke-width="5" stroke-linecap="round"/>`;
+  } else if (art === "shirt") {
+    shape = back
+      ? `<path d="M155 118 89 146l-56 78 70 48 46-44v235h207V228l45 44 70-48-56-78-65-28c-20 48-48 72-98 72s-78-24-97-72Z" ${common}/><path d="M155 118c19 48 47 72 97 72s78-24 97-72l-31-16-66 71-67-71z" fill="#9d9a91" stroke="#151614" stroke-width="4"/><path d="M148 256v189m211-189v189" stroke="#f5f0e7" stroke-opacity=".3" stroke-width="5"/>`
+      : `<path d="M155 118 89 146l-56 78 70 48 46-44v235h207V228l45 44 70-48-56-78-65-28c-20 48-48 72-98 72s-78-24-97-72Z" ${common}/><path d="m155 118 57 58-28 70 68 61 68-61-28-70 57-58c-20 48-48 72-97 72s-78-24-97-72Z" fill="#d3cabc" stroke="#161715" stroke-width="4"/><path d="M252 251v210m-8-183h17m-17 31h17m-17 31h17m-17 31h17m-17 31h17" fill="none" stroke="#151614" stroke-width="5"/><path d="M142 303h49v42h-49zm170 0h49v42h-49z" fill="none" stroke="#151614" stroke-width="4"/>`;
+  } else if (art === "trouser") {
+    shape = back
+      ? `<path d="M139 89h229l-7 157 67 291-115 22-52-222-51 222-119-22 70-291z" ${common}/><path d="M139 102h229m-107 16v195m-80-67 81 37m26-37-26 37m77-37-77 37" fill="none" stroke="#e9e4db" stroke-opacity=".4" stroke-width="5"/>`
+      : `<path d="M139 89h229l-7 157 67 291-115 22-52-222-51 222-119-22 70-291z" ${common}/><path d="M139 104h229m-109 1v195m-70-215h219v52H189zm-26 100h62v82h-62zm163 0h62v82h-62z" fill="none" stroke="#d6d0c4" stroke-opacity=".65" stroke-width="5"/><circle cx="254" cy="129" r="5" fill="#ddd6c9"/>`;
+  } else {
+    shape = back
+      ? `<path d="m158 160 44-68h101l44 68 86 49-40 86-35-18v230H145V277l-35 18-40-86z" ${common}/><path d="M202 98q51-48 101 0l-13 90h-76z" fill="#77746c" stroke="#121312" stroke-width="5"/><path d="M145 255v200m253-200v200" fill="none" stroke="#efeadf" stroke-opacity=".28" stroke-width="5"/>`
+      : `<path d="m158 160 44-68h101l44 68 86 49-40 86-35-18v230H145V277l-35 18-40-86z" ${common}/><path d="M202 98q51-48 101 0l-13 90h-76z" fill="#77746c" stroke="#121312" stroke-width="5"/><path d="m228 185-6 59m32-59 7 59m-128 15 35 14m255-14-35 14" fill="none" stroke="#ded8cd" stroke-width="5"/><path d="M184 314h172v54H184z" fill="#111210" fill-opacity=".23" stroke="#111210" stroke-width="4"/><path d="M145 440h253" stroke="#ded8cd" stroke-opacity=".28" stroke-width="5"/>`;
+  }
+  return `<svg class="product-svg product-svg-${view}${compact ? " product-svg-compact" : ""}" viewBox="0 0 540 620" role="img" aria-label="Minh họa ${escapeHtml(product.name)} ${back ? "mặt sau" : "mặt trước"}, sản phẩm demo"><ellipse cx="266" cy="540" rx="175" ry="24" fill="#171816" opacity=".12"/><g>${shape}</g><text x="30" y="44" fill="#171816" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">XT — ${product.id.slice(-2).toUpperCase()} / ${back ? "B" : "A"}</text></svg>`;
+}
+
+function renderProducts(list = products) {
+  const grid = document.querySelector("#product-grid");
+  if (!grid) return;
+  grid.innerHTML = list.map((product, index) => `
+    <article class="product-card" data-product-id="${product.id}" style="--card-index:${index}">
+      <div class="product-visual" style="--art-bg:${product.id === "xt-01" ? "#dfdfd8" : product.id === "xt-02" ? "#ded5ca" : product.id === "xt-03" ? "#d5d4ce" : "#c9c4c0"};--garment-color:${product.colors[0].hex}">
+        <span class="sample-tag">SAMPLE / NOT FOR SALE</span>
+        <span class="product-number">XT—${product.id.slice(-2).toUpperCase()}</span>
+        <div class="product-illustration">${garmentSvg(product, "front")}${garmentSvg(product, "back")}</div>
+        <button class="quick-view-trigger" type="button" data-open-product="${product.id}" aria-label="Xem nhanh ${escapeHtml(product.name)}">XEM NHANH <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="product-meta">
+        <div><p class="product-kicker">${product.note}</p><h3>${product.name}</h3></div>
+        <p class="product-price">${formatPrice(product.price)}<span>DEMO</span></p>
+      </div>
+      <div class="product-lower"><div class="swatch-list" role="group" aria-label="Màu minh họa của ${escapeHtml(product.name)}">${product.colors.map((color, i) => `<button class="swatch${i === 0 ? " is-selected" : ""}" type="button" style="--swatch:${color.hex}" data-product-swatch="${product.id}" data-color="${color.hex}" data-color-name="${color.name}" aria-label="Màu ${color.name}" aria-pressed="${i === 0}"></button>`).join("")}</div><span>CHỌN SIZE TRONG XEM NHANH</span></div>
+    </article>`).join("");
+}
+
+renderProducts();
+
+const grid = document.querySelector("#product-grid");
+const filterButtons = [...document.querySelectorAll("[data-filter]")];
+const filterStatus = document.querySelector("#filter-status");
+let currentFilter = "all";
+function applyFilter(filter) {
+  currentFilter = filter;
+  const visible = products.filter((product) => filter === "all" || (filter === "unisex" ? product.gender === "unisex" : product.type === filter));
+  renderProducts(visible);
+  filterButtons.forEach((button) => {
+    const active = button.dataset.filter === filter;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  if (filterStatus) filterStatus.textContent = `Đang hiển thị ${visible.length} sản phẩm demo.`;
+}
+filterButtons.forEach((button) => button.addEventListener("click", () => applyFilter(button.dataset.filter)));
+
+const overlay = document.querySelector("#overlay");
+const cartDrawer = document.querySelector("#cart-drawer");
+const panels = [...document.querySelectorAll(".dialog-panel, .cart-drawer")];
+let activePanel = null;
+let lastFocus = null;
+let selectedProduct = null;
+let selectedSize = "";
+let selectedColor = null;
+let selectedLook = 0;
+function openPanel(panel) {
+  if (!panel) return;
+  if (!activePanel) lastFocus = document.activeElement;
+  panels.forEach((item) => { item.hidden = true; item.classList.remove("is-visible"); });
+  activePanel = panel;
+  panel.hidden = false;
+  overlay.hidden = false;
+  overlay.classList.remove("is-visible");
+  document.body.classList.add("panel-open");
+  requestAnimationFrame(() => {
+    if (activePanel !== panel) return;
+    panel.classList.add("is-visible");
+    overlay.classList.add("is-visible");
+    const first = panel.querySelector("input,button:not([disabled]),a[href],[tabindex='0']");
+    first?.focus({ preventScroll: true });
+  });
+}
+function closePanel() {
+  if (!activePanel) return;
+  const closingPanel = activePanel;
+  closingPanel.classList.remove("is-visible");
+  overlay.classList.remove("is-visible");
+  document.body.classList.remove("panel-open");
+  activePanel = null;
+  if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
+  window.setTimeout(() => {
+    if (activePanel !== closingPanel) closingPanel.hidden = true;
+    if (!activePanel) overlay.hidden = true;
+  }, 520);
+}
+overlay.addEventListener("click", closePanel);
+document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", closePanel));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closePanel();
+    closeMenu();
+  }
+  if (event.key === "Tab" && activePanel) {
+    const focusable = [...activePanel.querySelectorAll("a[href],button:not([disabled]),input:not([disabled]),[tabindex='0']")].filter((element) => element.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0]; const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+});
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector("#main-nav");
+function closeMenu() {
+  if (!menuToggle || !mainNav) return;
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Mở menu");
+  mainNav.classList.remove("is-open");
+  document.body.classList.remove("menu-open");
+}
+menuToggle?.addEventListener("click", () => {
+  const willOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+  menuToggle.setAttribute("aria-expanded", String(willOpen));
+  menuToggle.setAttribute("aria-label", willOpen ? "Đóng menu" : "Mở menu");
+  mainNav.classList.toggle("is-open", willOpen);
+  document.body.classList.toggle("menu-open", willOpen);
+});
+mainNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+
+const bag = readBag();
+function readBag() {
+  try { const parsed = JSON.parse(localStorage.getItem("xt-demo-bag") || "[]"); return Array.isArray(parsed) ? parsed : []; }
+  catch { return []; }
+}
+function saveBag() {
+  try { localStorage.setItem("xt-demo-bag", JSON.stringify(bag)); } catch { /* private browsing may block storage */ }
+}
+function productById(id) { return products.find((item) => item.id === id); }
+function updateBag() {
+  const itemCount = bag.reduce((sum, item) => sum + item.qty, 0);
+  document.querySelector("#cart-count").textContent = String(itemCount);
+  document.querySelector(".cart-trigger")?.setAttribute("aria-label", `Mở giỏ hàng, ${itemCount} sản phẩm`);
+  document.querySelector(".nav-cart-trigger")?.setAttribute("aria-label", `Mở giỏ hàng, ${itemCount} sản phẩm`);
+  document.querySelector("#nav-cart-count").textContent = String(itemCount);
+  document.querySelector("#drawer-count").textContent = `(${itemCount})`;
+  const empty = document.querySelector("#cart-empty");
+  const foot = document.querySelector("#drawer-foot");
+  const list = document.querySelector("#cart-items");
+  empty.hidden = itemCount > 0;
+  foot.hidden = itemCount === 0;
+  list.innerHTML = bag.map((item, index) => {
+    const product = productById(item.id);
+    if (!product) return "";
+    return `<article class="cart-line"><div class="cart-thumb" style="--garment-color:${item.color}">${garmentSvg(product, "front", true)}</div><div class="cart-line-info"><p class="product-kicker">${product.note}</p><h3>${product.name}</h3><p>SIZE ${item.size} · MÀU ${escapeHtml(item.colorName)}</p><strong>${formatPrice(product.price)} <small>DEMO</small></strong><div class="quantity-control"><button type="button" data-qty="-1" data-index="${index}" aria-label="Giảm số lượng">−</button><span>${item.qty}</span><button type="button" data-qty="1" data-index="${index}" aria-label="Tăng số lượng">+</button><button type="button" class="remove-line" data-remove="${index}">XÓA</button></div></div></article>`;
+  }).join("");
+  const total = bag.reduce((sum, item) => sum + (productById(item.id)?.price || 0) * item.qty, 0);
+  document.querySelector("#cart-total").textContent = formatPrice(total);
+}
+function addToBag() {
+  const status = document.querySelector("#size-status");
+  if (!selectedSize) { status.textContent = "Hãy chọn size để thêm sản phẩm demo."; status.classList.add("is-error"); document.querySelector("#size-options button")?.focus(); return; }
+  const key = `${selectedProduct.id}|${selectedSize}|${selectedColor.name}`;
+  const existing = bag.find((item) => item.key === key);
+  if (existing) existing.qty += 1;
+  else bag.push({ key, id: selectedProduct.id, size: selectedSize, qty: 1, color: selectedColor.hex, colorName: selectedColor.name });
+  saveBag(); updateBag(); closePanel(); openPanel(cartDrawer);
+}
+function openQuickView(id) {
+  selectedProduct = productById(id);
+  if (!selectedProduct) return;
+  selectedSize = "";
+  selectedColor = selectedProduct.colors[0];
+  document.querySelector("#quickview-kicker").textContent = `${selectedProduct.note} / XT ${selectedProduct.id.slice(-2).toUpperCase()}`;
+  document.querySelector("#quickview-title").textContent = selectedProduct.name;
+  document.querySelector("#quickview-price").innerHTML = `${formatPrice(selectedProduct.price)} <span>GIÁ MẪU</span>`;
+  document.querySelector("#quickview-description").textContent = selectedProduct.description;
+  const media = document.querySelector("#quickview-media");
+  media.style.setProperty("--art-bg", selectedProduct.id === "xt-01" ? "#dfdfd8" : selectedProduct.id === "xt-02" ? "#ded5ca" : selectedProduct.id === "xt-03" ? "#d5d4ce" : "#c9c4c0");
+  media.style.setProperty("--garment-color", selectedColor.hex);
+  media.innerHTML = `<span class="sample-tag">SAMPLE / NOT FOR SALE</span><div class="product-illustration">${garmentSvg(selectedProduct, "front")}${garmentSvg(selectedProduct, "back")}</div>`;
+  const colors = document.querySelector("#quickview-colors");
+  if (colors) colors.remove();
+  const sizeOptions = document.querySelector("#size-options");
+  sizeOptions.innerHTML = selectedProduct.sizes.map((size) => `<button type="button" data-size="${size}" aria-pressed="false">${size}</button>`).join("");
+  const colorPicker = document.createElement("div");
+  colorPicker.id = "quickview-colors"; colorPicker.className = "quickview-colors"; colorPicker.setAttribute("role", "group"); colorPicker.setAttribute("aria-label", "Chọn màu minh họa");
+  colorPicker.innerHTML = `<span>MÀU / ${selectedColor.name}</span><div>${selectedProduct.colors.map((color, i) => `<button class="swatch${i === 0 ? " is-selected" : ""}" type="button" style="--swatch:${color.hex}" data-qv-color="${i}" aria-label="Màu ${color.name}" aria-pressed="${i === 0}"></button>`).join("")}</div>`;
+  sizeOptions.insertAdjacentElement("beforebegin", colorPicker);
+  document.querySelector("#size-status").textContent = "Màu và size đang minh họa.";
+  document.querySelector("#size-status").classList.remove("is-error");
+  openPanel(document.querySelector("#quickview-panel"));
+}
+document.querySelector("#add-to-bag").addEventListener("click", addToBag);
+
+grid.addEventListener("click", (event) => {
+  const quick = event.target.closest("[data-open-product]");
+  if (quick) openQuickView(quick.dataset.openProduct);
+  const swatch = event.target.closest("[data-product-swatch]");
+  if (swatch) {
+    const card = swatch.closest(".product-card");
+    card.querySelectorAll(".swatch").forEach((item) => { item.classList.toggle("is-selected", item === swatch); item.setAttribute("aria-pressed", String(item === swatch)); });
+    card.querySelector(".product-visual").style.setProperty("--garment-color", swatch.dataset.color);
+  }
+});
+document.querySelector("#size-options").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-size]");
+  if (!button) return;
+  selectedSize = button.dataset.size;
+  document.querySelectorAll("#size-options [data-size]").forEach((item) => { item.classList.toggle("is-selected", item === button); item.setAttribute("aria-pressed", String(item === button)); });
+  const status = document.querySelector("#size-status"); status.textContent = `Đã chọn size ${selectedSize} (demo).`; status.classList.remove("is-error");
+});
+document.querySelector("#quickview-panel").addEventListener("click", (event) => {
+  const colorButton = event.target.closest("[data-qv-color]");
+  if (!colorButton || !selectedProduct) return;
+  selectedColor = selectedProduct.colors[Number(colorButton.dataset.qvColor)];
+  document.querySelectorAll("[data-qv-color]").forEach((item) => { item.classList.toggle("is-selected", item === colorButton); item.setAttribute("aria-pressed", String(item === colorButton)); });
+  document.querySelector("#quickview-colors > span").textContent = `MÀU / ${selectedColor.name}`;
+  document.querySelector("#quickview-media").style.setProperty("--garment-color", selectedColor.hex);
+});
+
+document.querySelector("#cart-items").addEventListener("click", (event) => {
+  const quantity = event.target.closest("[data-qty]");
+  const remove = event.target.closest("[data-remove]");
+  if (quantity) {
+    const item = bag[Number(quantity.dataset.index)];
+    if (item) { item.qty += Number(quantity.dataset.qty); if (item.qty <= 0) bag.splice(Number(quantity.dataset.index), 1); }
+  }
+  if (remove) bag.splice(Number(remove.dataset.remove), 1);
+  saveBag(); updateBag();
+});
+updateBag();
+
+document.querySelector("#copy-order").addEventListener("click", async () => {
+  const lines = bag.map((item) => { const product = productById(item.id); return `- ${product.name} / ${item.colorName} / size ${item.size} × ${item.qty} — ${formatPrice(product.price * item.qty)} (giá demo)`; });
+  const text = `XUAN TIN — ĐƠN HÀNG DEMO\n${lines.join("\n")}\nTỔNG GIÁ MẪU: ${document.querySelector("#cart-total").textContent}\nĐây chỉ là nội dung thử nghiệm, không phải đơn mua thật.`;
+  const status = document.querySelector("#copy-status");
+  try { await navigator.clipboard.writeText(text); status.textContent = "Đã sao chép nội dung đơn demo."; }
+  catch { status.textContent = text; }
+});
+
+document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => {
+  const kind = button.dataset.open;
+  if (kind === "cart") { updateBag(); openPanel(cartDrawer); }
+  if (kind === "search") openPanel(document.querySelector("#search-panel"));
+  if (kind === "account") openPanel(document.querySelector("#account-panel"));
+}));
+document.querySelector("#search-input").addEventListener("input", (event) => {
+  const query = event.target.value.trim().toLocaleLowerCase("vi");
+  const results = document.querySelector("#search-results");
+  if (!query) { results.innerHTML = `<p class="search-hint">GÕ TÊN MẪU HOẶC LOẠI SẢN PHẨM.</p>`; return; }
+  const matches = products.filter((item) => `${item.name} ${item.note} ${item.type}`.toLocaleLowerCase("vi").includes(query));
+  results.innerHTML = matches.length ? matches.map((item) => `<button class="search-result" type="button" data-search-product="${item.id}"><span>${item.note}</span><strong>${item.name}</strong><i>${formatPrice(item.price)} · DEMO ↗</i></button>`).join("") : `<p class="search-hint">Chưa có mẫu nào khớp. Hãy thử “áo” hoặc “quần”.</p>`;
+});
+document.querySelector("#search-results").addEventListener("click", (event) => {
+  const result = event.target.closest("[data-search-product]");
+  if (!result) return;
+  closePanel(); openQuickView(result.dataset.searchProduct);
+});
+document.querySelector("#search-panel").addEventListener("transitionend", (event) => { if (event.target.id === "search-panel" && !event.target.hidden) document.querySelector("#search-input").focus({ preventScroll: true }); });
+
+const rail = document.querySelector("#lookbook-rail");
+const railPosition = document.querySelector("#rail-position");
+const railCards = () => [...rail.querySelectorAll(".look-card")];
+function updateRailPosition() {
+  const cards = railCards();
+  if (!cards.length) return;
+  const railRect = rail.getBoundingClientRect();
+  const snapStart = railRect.left + (parseFloat(getComputedStyle(rail).paddingLeft) || 0);
+  const nearest = cards.reduce((best, card, index) => {
+    const distance = Math.abs(card.getBoundingClientRect().left - snapStart);
+    return distance < best.distance ? { index, distance } : best;
+  }, { index: 0, distance: Infinity });
+  railPosition.innerHTML = `${String(nearest.index + 1).padStart(2, "0")} <i>/</i> ${String(cards.length).padStart(2, "0")}`;
+}
+let railIndicatorFrame = 0;
+rail.addEventListener("scroll", () => {
+  if (railIndicatorFrame) return;
+  railIndicatorFrame = requestAnimationFrame(() => { railIndicatorFrame = 0; updateRailPosition(); });
+}, { passive: true });
+updateRailPosition();
+
+const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let dragState = null;
+let inertiaFrame = 0;
+let wheelFrame = 0;
+let wheelTarget = rail.scrollLeft;
+let suppressDraggedClick = false;
+
+function stopRailInertia() {
+  if (inertiaFrame) cancelAnimationFrame(inertiaFrame);
+  inertiaFrame = 0;
+  rail.classList.remove("is-inertial");
+}
+
+function stopRailWheelMotion() {
+  if (wheelFrame) cancelAnimationFrame(wheelFrame);
+  wheelFrame = 0;
+  rail.classList.remove("is-wheel-scrolling");
+}
+
+function nearestRailTarget() {
+  const cards = railCards();
+  if (!cards.length) return rail.scrollLeft;
+  const railRect = rail.getBoundingClientRect();
+  const snapStart = railRect.left + (parseFloat(getComputedStyle(rail).paddingLeft) || 0);
+  const nearest = cards.reduce((best, card) => {
+    const distance = Math.abs(card.getBoundingClientRect().left - snapStart);
+    return distance < best.distance ? { card, distance } : best;
+  }, { card: cards[0], distance: Infinity });
+  const target = rail.scrollLeft + nearest.card.getBoundingClientRect().left - snapStart;
+  return Math.max(0, Math.min(rail.scrollWidth - rail.clientWidth, target));
+}
+
+function settleRailOnNearestCard() {
+  rail.scrollTo({ left: nearestRailTarget(), behavior: prefersReducedMotion.matches ? "instant" : "smooth" });
+}
+
+function startRailInertia(velocity) {
+  if (prefersReducedMotion.matches || Math.abs(velocity) < 0.05) {
+    settleRailOnNearestCard();
+    return;
+  }
+  rail.classList.add("is-inertial");
+  let previousTime = performance.now();
+  const tick = (now) => {
+    const elapsed = Math.min(32, now - previousTime);
+    previousTime = now;
+    const before = rail.scrollLeft;
+    rail.scrollLeft += velocity * elapsed;
+    if (Math.abs(rail.scrollLeft - before) < 0.1) velocity = 0;
+    else velocity *= Math.pow(0.94, elapsed / 16.67);
+    if (Math.abs(velocity) > 0.025) {
+      inertiaFrame = requestAnimationFrame(tick);
+      return;
+    }
+    inertiaFrame = 0;
+    rail.classList.remove("is-inertial");
+    settleRailOnNearestCard();
+  };
+  inertiaFrame = requestAnimationFrame(tick);
+}
+
+function finishRailDrag(event) {
+  if (!dragState || (event?.pointerId != null && event.pointerId !== dragState.pointerId)) return;
+  const finishedDrag = dragState;
+  dragState = null;
+  rail.classList.remove("is-dragging");
+  if (!finishedDrag.moved) return;
+
+  suppressDraggedClick = true;
+  window.setTimeout(() => { suppressDraggedClick = false; }, 0);
+  const idleTime = performance.now() - finishedDrag.lastTime;
+  const velocity = idleTime > 80 ? 0 : Math.max(-2.4, Math.min(2.4, finishedDrag.velocity));
+  startRailInertia(velocity);
+}
+
+rail.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "mouse" || event.button !== 0) return;
+  stopRailInertia();
+  stopRailWheelMotion();
+  dragState = {
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    startScrollLeft: rail.scrollLeft,
+    lastX: event.clientX,
+    lastTime: performance.now(),
+    velocity: 0,
+    moved: false,
+  };
+  rail.classList.add("is-dragging");
+});
+
+document.addEventListener("pointermove", (event) => {
+  if (!dragState || event.pointerId !== dragState.pointerId) return;
+  const deltaX = event.clientX - dragState.startX;
+  const deltaY = event.clientY - dragState.startY;
+  if (Math.hypot(deltaX, deltaY) > 5) dragState.moved = true;
+  if (!dragState.moved) return;
+  event.preventDefault();
+  rail.scrollLeft = dragState.startScrollLeft - deltaX;
+  const now = performance.now();
+  const elapsed = now - dragState.lastTime;
+  if (elapsed > 0) dragState.velocity = -(event.clientX - dragState.lastX) / elapsed;
+  dragState.lastX = event.clientX;
+  dragState.lastTime = now;
+}, { passive: false });
+
+document.addEventListener("pointerup", finishRailDrag);
+document.addEventListener("pointercancel", finishRailDrag);
+rail.addEventListener("mouseleave", (event) => { if (dragState && event.buttons === 0) finishRailDrag(); });
+window.addEventListener("blur", () => finishRailDrag());
+rail.addEventListener("click", (event) => {
+  if (!suppressDraggedClick) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}, true);
+
+function animateRailWheel() {
+  const distance = wheelTarget - rail.scrollLeft;
+  if (Math.abs(distance) < 0.5) {
+    rail.scrollLeft = wheelTarget;
+    wheelFrame = 0;
+    rail.classList.remove("is-wheel-scrolling");
+    settleRailOnNearestCard();
+    return;
+  }
+  rail.scrollLeft += distance * 0.28;
+  wheelFrame = requestAnimationFrame(animateRailWheel);
+}
+
+rail.addEventListener("wheel", (event) => {
+  if (event.deltaY === 0 || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+  const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientHeight : 1;
+  const delta = event.deltaY * multiplier;
+  const maximum = rail.scrollWidth - rail.clientWidth;
+  const currentTarget = wheelFrame ? wheelTarget : rail.scrollLeft;
+  const nextTarget = Math.max(0, Math.min(maximum, currentTarget + delta));
+  // At either end, leave the event alone so the page keeps scrolling.
+  if (Math.abs(nextTarget - currentTarget) < 0.5) return;
+  event.preventDefault();
+  stopRailInertia();
+  wheelTarget = nextTarget;
+  rail.classList.add("is-wheel-scrolling");
+  if (!wheelFrame) wheelFrame = requestAnimationFrame(animateRailWheel);
+}, { passive: false });
+
+document.querySelectorAll("[data-rail]").forEach((button) => button.addEventListener("click", () => {
+  const firstCard = rail.querySelector(".look-card");
+  stopRailInertia();
+  stopRailWheelMotion();
+  rail.scrollBy({ left: ((firstCard?.getBoundingClientRect().width || 320) + 14) * (button.dataset.rail === "next" ? 1 : -1), behavior: prefersReducedMotion.matches ? "instant" : "smooth" });
+}));
+rail.addEventListener("click", (event) => {
+  const card = event.target.closest("[data-look]");
+  if (card) openLook(Number(card.dataset.look));
+});
+function openLook(index) {
+  selectedLook = (index + lookbookItems.length) % lookbookItems.length;
+  const item = lookbookItems[selectedLook];
+  document.querySelector("#media-image").src = item.src;
+  document.querySelector("#media-image").alt = item.alt;
+  document.querySelector("#media-caption").textContent = `${String(selectedLook + 1).padStart(2, "0")} / ${item.title} · MINH HỌA`;
+  openPanel(document.querySelector("#media-panel"));
+}
+document.querySelectorAll("[data-media-step]").forEach((button) => button.addEventListener("click", () => openLook(selectedLook + Number(button.dataset.mediaStep))));
+
+document.querySelectorAll("[data-info]").forEach((button) => button.addEventListener("click", () => {
+  document.querySelector("#info-copy").textContent = button.dataset.info;
+  openPanel(document.querySelector("#info-panel"));
+}));
+document.querySelector("#newsletter-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  document.querySelector("#newsletter-status").textContent = "Đây là form demo — email chưa được gửi hay lưu lại.";
+});
+
+const reveals = [...document.querySelectorAll("[data-reveal]")];
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => entries.forEach((entry) => {
+    if (entry.isIntersecting) { entry.target.classList.add("is-in"); observer.unobserve(entry.target); }
+  }), { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+  reveals.forEach((item) => revealObserver.observe(item));
+} else reveals.forEach((item) => item.classList.add("is-in"));
+
+const hero = document.querySelector(".hero");
+let scrollQueued = false;
+function updateHeroParallax() {
+  if (scrollQueued || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => {
+    const rect = hero.getBoundingClientRect();
+    const shift = Math.max(-34, Math.min(56, (rect.top + rect.height * 0.5) * -0.045));
+    hero.style.setProperty("--hero-shift", `${shift.toFixed(1)}px`);
+    scrollQueued = false;
+  });
+}
+window.addEventListener("scroll", updateHeroParallax, { passive: true });
+window.addEventListener("resize", updateHeroParallax, { passive: true });
+updateHeroParallax();

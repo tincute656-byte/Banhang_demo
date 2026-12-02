@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Xuan Tin XT monogram</title>
+  <desc id="desc">A black rounded square with an original white XT mark.</desc>
+  <rect x="3" y="3" width="122" height="122" rx="24" fill="#050505"/>
+  <path d="M23 38h35v10H46v43H35V48H23zm44 0h14l13 18 13-18h14L101 65l21 26h-14L94 73 80 91H66l21-26z" fill="#fff"/>
+  <path d="M62 38h11v53H62z" fill="#d8ff3e"/>
+</svg>

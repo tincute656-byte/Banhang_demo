@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Xuan Tin campaign study</title><desc id="desc">Original vector artwork of a fully dressed streetwear model in a moody studio.</desc>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#706d68"/><stop offset=".46" stop-color="#292927"/><stop offset="1" stop-color="#111211"/></linearGradient><linearGradient id="light" x2=".9" y2="1"><stop stop-color="#e1dacf" stop-opacity=".72"/><stop offset="1" stop-color="#d7d0c2" stop-opacity="0"/></linearGradient><linearGradient id="coat" x2="1" y2="1"><stop stop-color="#303331"/><stop offset=".55" stop-color="#111312"/><stop offset="1" stop-color="#4b4c47"/></linearGradient><linearGradient id="pants" x2=".4" y2="1"><stop stop-color="#6d6d66"/><stop offset="1" stop-color="#292a27"/></linearGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter></defs>
+  <rect width="1800" height="1200" fill="url(#bg)"/>
+  <path d="M120 0h660v830H120z" fill="url(#light)" opacity=".72"/><path d="M250 0v850M585 0v830" stroke="#161715" stroke-opacity=".45" stroke-width="18"/><path d="M120 300h660" stroke="#252522" stroke-opacity=".42" stroke-width="12"/>
+  <path d="M0 955c330-45 680-18 980 8s540 12 820-20v257H0z" fill="#181917"/><ellipse cx="1125" cy="1081" rx="380" ry="62" fill="#050606" opacity=".48"/>
+  <g filter="url(#grain)">
+    <path d="M1040 160c-69 0-117 51-117 132 0 78 47 132 118 132 70 0 120-54 120-132 0-81-50-132-121-132Z" fill="#b08f7c"/>
+    <path d="M923 286c-12-116 32-182 131-182 85 0 124 60 113 173-38-28-68-73-75-119-44 57-93 89-169 103Z" fill="#201e1c"/>
+    <path d="m951 405-101 94 64 412 195 53 206-61 49-402-116-94c-43 56-91 81-147 81-58 0-108-26-150-83Z" fill="url(#coat)" stroke="#8e8b81" stroke-opacity=".3" stroke-width="8"/>
+    <path d="m953 414 93 51 53 72 38-73 101-52-54-43c-39 47-84 72-137 72-40 0-74-11-105-34Z" fill="#e0d9ca"/>
+    <path d="m1046 465-8 432m91-429 41 420m-186-365-72 55m326-50 65 58" fill="none" stroke="#a5a095" stroke-opacity=".45" stroke-width="7"/>
+    <path d="M1008 522h73v20h-73zm-25 80h92m-87 28h73m53-94h35m-37 70h40" stroke="#c8c1b4" stroke-opacity=".58" stroke-width="4"/>
+    <path d="m931 509-134 261 32 64 102-122m407-214 146 220-17 80-141-106" fill="#242623" stroke="#807c73" stroke-opacity=".36" stroke-width="8"/>
+    <path d="m923 886-6 194c43 34 116 40 163 5l36-196m35-6 53 197c42 26 106 18 143-18l-49-227" fill="url(#pants)"/>
+    <path d="M916 1071c40 30 112 38 162 6l-6 63H889zm290 0c39 25 94 20 135-13l23 77h-141z" fill="#121413"/>
+    <path d="m1000 478 65 66-50 122 43 213m117-397-35 83 33 96-9 163" fill="none" stroke="#0b0c0b" stroke-opacity=".75" stroke-width="10"/>
+  </g>
+  <rect width="1800" height="1200" fill="#d3c9b3" opacity=".08" filter="url(#grain)"/>
+</svg>
