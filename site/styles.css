@@ -487,6 +487,40 @@ body.account-open .overlay { background: #f5f5f5; backdrop-filter: none; }
   .account-panel { padding: 21px 22px 19px; }
   .media-panel { width: calc(100% - 18px); }
 }
+
+/* Zalo order request and transparent pre-sale policies */
+.order-panel { width: min(620px, calc(100% - 32px)); padding: clamp(22px, 4.5vw, 44px); border-radius: 14px; }
+.order-panel h2 { margin: 18px 0 12px; font-family: var(--display); font-size: clamp(36px, 7vw, 66px); font-weight: 900; letter-spacing: -.075em; line-height: .88; }
+.order-panel h2 em { font-family: var(--script); font-size: .86em; font-weight: 400; letter-spacing: -.08em; }
+.order-intro { max-width: 55ch; margin: 0 0 19px; color: #6b6b65; font-size: 12px; line-height: 1.65; }
+.order-summary { padding: 15px 16px 12px; background: #f6f6f3; }
+.order-summary > .eyebrow { margin: 0 0 9px; color: #777771; }
+.order-summary ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.order-summary li, .order-summary-total { display: flex; justify-content: space-between; gap: 16px; margin: 0; font-size: 10px; line-height: 1.45; }
+.order-summary li span { min-width: 0; color: #696963; }
+.order-summary li strong, .order-summary-total strong { flex: 0 0 auto; font-size: 10px; font-weight: 700; }
+.order-summary-total { margin-top: 11px; padding-top: 10px; border-top: 1px solid #deded9; font-weight: 700; }
+.order-form { display: grid; gap: 8px; margin-top: 20px; }
+.order-form > label:not(.order-confirm) { margin-top: 5px; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.order-form > label:not(.order-confirm) span { color: #888881; font-size: 7px; }
+.order-form input:not([type="checkbox"]), .order-form textarea, .order-form select { width: 100%; min-height: 43px; padding: 11px 12px; border: 1px solid #d8d8d2; border-radius: 0; outline: none; color: var(--black); background: #fff; font: inherit; font-size: 12px; }
+.order-form textarea { min-height: 64px; resize: vertical; }
+.order-form input:focus, .order-form textarea:focus, .order-form select:focus { border-color: #111; }
+.order-form input[aria-invalid="true"] { border-color: #dc2626; }
+.order-field-error { margin: -3px 0 1px; color: #dc2626; font-size: 10px; line-height: 1.5; }
+.order-confirm { display: grid; grid-template-columns: 18px 1fr; align-items: start; gap: 10px; margin: 7px 0; color: #666660; cursor: pointer; font-size: 10px; line-height: 1.55; }
+.order-confirm input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: #111; }
+.order-form > button { margin-top: 2px; }
+.order-status { min-height: 18px; margin: 10px 0 0; color: #4c5c43; font-size: 10px; line-height: 1.5; }
+.order-zalo-link-wrap { margin: 0; font-size: 10px; }
+.order-zalo-link { color: #222; text-underline-offset: 3px; }
+.order-message-fallback { width: 100%; min-height: 138px; margin-top: 10px; padding: 12px; border: 1px solid #d8d8d2; color: #222; background: #f8f8f6; font: inherit; font-size: 10px; line-height: 1.5; }
+.order-caveat { margin: 15px 0 0; padding-top: 12px; border-top: 1px solid #e5e5e1; color: #7a7a74; font-size: 9px; line-height: 1.6; }
+@media (max-width: 700px) {
+  .order-panel { width: calc(100% - 24px); max-height: 94svh; padding: 22px 17px; border-radius: 12px; }
+  .order-panel h2 { font-size: clamp(34px, 10vw, 52px); }
+  .order-summary { padding: 13px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }

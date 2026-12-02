@@ -261,12 +261,87 @@ document.querySelector("#cart-items").addEventListener("click", (event) => {
 });
 updateBag();
 
-document.querySelector("#copy-order").addEventListener("click", async () => {
-  const lines = bag.map((item) => { const product = productById(item.id); return `- ${product.name} / ${item.colorName} / size ${item.size} × ${item.qty} — ${formatPrice(product.price * item.qty)} (giá demo)`; });
-  const text = `XUAN TIN — ĐƠN HÀNG DEMO\n${lines.join("\n")}\nTỔNG GIÁ MẪU: ${document.querySelector("#cart-total").textContent}\nĐây chỉ là nội dung thử nghiệm, không phải đơn mua thật.`;
-  const status = document.querySelector("#copy-status");
-  try { await navigator.clipboard.writeText(text); status.textContent = "Đã sao chép nội dung đơn demo."; }
-  catch { status.textContent = text; }
+const orderPanel = document.querySelector("#order-panel");
+const orderForm = document.querySelector("#order-form");
+const orderPhone = document.querySelector("#order-phone");
+const orderPhoneError = document.querySelector("#order-phone-error");
+const orderStatus = document.querySelector("#order-status");
+const orderMessageFallback = document.querySelector("#order-message-fallback");
+
+function renderOrderSummary() {
+  const summary = document.querySelector("#order-summary");
+  const lines = bag.map((item) => {
+    const product = productById(item.id);
+    if (!product) return "";
+    return `<li><span>${escapeHtml(product.name)} · ${escapeHtml(item.colorName)} · ${escapeHtml(item.size)} × ${item.qty}</span><strong>${formatPrice(product.price * item.qty)}</strong></li>`;
+  }).filter(Boolean);
+  const total = bag.reduce((sum, item) => sum + (productById(item.id)?.price || 0) * item.qty, 0);
+  summary.innerHTML = `<p class="eyebrow">SẢN PHẨM ĐANG CHỌN · GIÁ DEMO</p><ul>${lines.join("")}</ul><p class="order-summary-total"><span>Tổng tham khảo</span><strong>${formatPrice(total)}</strong></p>`;
+}
+
+document.querySelector("#begin-order").addEventListener("click", () => {
+  if (!bag.length) return;
+  orderForm.reset();
+  orderPhone.setAttribute("aria-invalid", "false");
+  orderPhoneError.hidden = true;
+  orderStatus.textContent = "";
+  orderMessageFallback.value = "";
+  orderMessageFallback.hidden = true;
+  renderOrderSummary();
+  openPanel(orderPanel);
+});
+
+function validateOrderPhone(showError = false) {
+  const clean = orderPhone.value.replace(/[\s-]/g, "");
+  if (clean !== orderPhone.value) orderPhone.value = clean;
+  const valid = isValidVietnamesePhone(clean);
+  orderPhone.setAttribute("aria-invalid", String(showError && !valid));
+  orderPhoneError.hidden = !showError || valid;
+  return valid;
+}
+
+orderPhone.addEventListener("input", () => {
+  if (orderPhone.value.trim()) validateOrderPhone(true);
+  else { orderPhone.setAttribute("aria-invalid", "false"); orderPhoneError.hidden = true; }
+});
+
+orderForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!orderForm.checkValidity()) { orderForm.reportValidity(); return; }
+  if (!validateOrderPhone(true)) { orderPhone.focus(); return; }
+
+  const lines = bag.map((item) => {
+    const product = productById(item.id);
+    if (!product) return "";
+    return `- ${product.name} / ${item.colorName} / size ${item.size} × ${item.qty} — ${formatPrice(product.price * item.qty)} (giá minh họa)`;
+  }).filter(Boolean);
+  const phone = toNationalPhone(orderPhone.value.replace(/[\s-]/g, ""));
+  const payment = document.querySelector("#order-payment").value;
+  const note = document.querySelector("#order-note").value.trim();
+  const message = [
+    "XUAN TIN — YÊU CẦU TƯ VẤN ĐẶT HÀNG",
+    `Họ tên: ${document.querySelector("#order-name").value.trim()}`,
+    `Số điện thoại: ${phone}`,
+    `Địa chỉ nhận hàng: ${document.querySelector("#order-address").value.trim()}`,
+    `Thanh toán mong muốn: ${payment} (shop xác nhận qua Zalo)`,
+    "Sản phẩm tham khảo:",
+    ...lines,
+    `Tổng tham khảo (giá demo): ${document.querySelector("#cart-total").textContent}`,
+    note ? `Ghi chú: ${note}` : "",
+    "Nhờ shop xác nhận sản phẩm còn hàng, giá thật, phí giao hàng và thanh toán COD/chuyển khoản trước khi chốt. Tin nhắn này chưa phải đơn mua đã xác nhận.",
+  ].filter(Boolean).join("\n");
+
+  window.open("https://zalo.me/0981959963", "_blank", "noopener,noreferrer");
+  try {
+    await navigator.clipboard.writeText(message);
+    orderStatus.textContent = "Đã sao chép tin nhắn và mở Zalo. Hãy dán nội dung để gửi; shop sẽ xác nhận chi tiết trước khi chốt.";
+  } catch {
+    orderMessageFallback.value = message;
+    orderMessageFallback.hidden = false;
+    orderMessageFallback.focus();
+    orderMessageFallback.select();
+    orderStatus.textContent = "Không thể tự sao chép. Hãy sao chép nội dung trong khung bên dưới rồi dán vào Zalo.";
+  }
 });
 
 const accountPanel = document.querySelector("#account-panel");
@@ -705,19 +780,19 @@ const faqData = {
     { question: "Tài khoản có lưu lịch sử đơn hàng không?", answer: "Hiện trang chưa kết nối hệ thống tài khoản hoặc đơn hàng. Đăng nhập bằng số điện thoại chỉ là mô phỏng giao diện." },
   ] },
   shipping: { title: "SHIPPING", questions: [
-    { question: "Chính sách vận chuyển và thời gian giao hàng?", answer: "Website hiện là bản demo, chưa nhận đơn thật. Phí giao hàng và thời gian dự kiến sẽ được shop xác nhận trước khi mở bán." },
-    { question: "Shop có giao hàng toàn quốc không?", answer: "Phạm vi giao hàng sẽ được công bố khi XUAN TIN xác nhận đơn vị vận chuyển và khu vực phục vụ." },
+    { question: "Shop giao hàng ở đâu, mất bao lâu?", answer: "Shop nhận yêu cầu giao hàng toàn quốc. Thời gian dự kiến phụ thuộc địa chỉ, tuyến và đơn vị vận chuyển; shop sẽ báo qua Zalo trước khi bạn xác nhận. Khoảng 3–5 ngày hiện là thời hạn yêu cầu đổi, không phải cam kết thời gian giao." },
+    { question: "Phí giao hàng được tính thế nào?", answer: "Chưa có bảng cước cố định trên website. Shop sẽ báo phí theo địa chỉ và gói hàng trước khi bạn xác nhận; bạn có thể quyết định sau khi biết tổng chi phí." },
   ] },
   returns: { title: "RETURNS & EXCHANGES", questions: [
-    { question: "Điều kiện đổi trả sản phẩm trong bao lâu?", answer: "Chính sách đổi trả chính thức chưa được cung cấp. Shop sẽ cập nhật điều kiện và thời hạn cụ thể trước khi nhận đơn thật." },
-    { question: "Mình cần làm gì nếu sản phẩm có vấn đề?", answer: "Khi shop mở bán, bạn có thể liên hệ qua Zalo hoặc Instagram để được hướng dẫn theo chính sách chính thức." },
+    { question: "Mình có bao lâu để yêu cầu đổi/trả?", answer: "Shop nhận yêu cầu đổi trong khoảng 3–5 ngày tùy khu vực. Hãy nhắn shop qua Zalo sớm sau khi nhận hàng để xác nhận thời hạn áp dụng cho địa chỉ của bạn." },
+    { question: "Điều kiện đổi/trả và phí gửi lại thế nào?", answer: "Sản phẩm cần nguyên vẹn 100% như lúc shop gửi và shop chịu phí gửi trả. Chi tiết chính sách vẫn đang được cập nhật; hãy xác nhận hướng dẫn qua Zalo trước khi gửi lại sản phẩm." },
   ] },
   care: { title: "PRODUCT CARE", questions: [
     { question: "Cách giặt và bảo quản sản phẩm?", answer: "Catalog hiện chưa có chất liệu thật. Khi mua sản phẩm, hãy ưu tiên hướng dẫn trên nhãn giặt của từng món." },
     { question: "Màu sắc trên website có giống sản phẩm thật không?", answer: "Hình ảnh hiện tại là minh họa vector. Màu và chất liệu thật sẽ được cập nhật trong catalog trước khi mở bán." },
   ] },
   payment: { title: "PAYMENT", questions: [
-    { question: "Website có nhận thanh toán trực tuyến không?", answer: "Chưa. Bản demo không có cổng thanh toán và không gửi đơn hàng. Phương thức thanh toán sẽ được thông báo khi shop sẵn sàng bán." },
+    { question: "Shop nhận thanh toán bằng cách nào?", answer: "Shop nhận COD hoặc chuyển khoản. Sau khi kiểm tra sản phẩm, giá và phí giao, shop sẽ xác nhận phương thức và hướng dẫn qua Zalo. Website không nhận thanh toán; bạn quyết định sau khi nhận đủ thông tin." },
     { question: "Giá đang hiển thị có phải giá bán thật không?", answer: "Không. Tên sản phẩm, hình minh họa, size và giá hiện tại đều là dữ liệu mẫu để trình diễn giao diện." },
   ] },
 };
