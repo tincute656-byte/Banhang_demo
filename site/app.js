@@ -1,10 +1,11 @@
 document.documentElement.classList.add("js");
 
 const products = [
-  { id: "xt-01", name: "Relaxed Tee", type: "top", gender: "unisex", note: "ÁO TEE · FORM RỘNG", price: 420000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Ink", hex: "#191a18" }, { name: "Chalk", hex: "#e5e0d6" }, { name: "Stone", hex: "#77746c" }], art: "tee", description: "Một dáng tee demo để phối cùng nhịp thường ngày. Tên mẫu, màu và giá chỉ minh họa." },
-  { id: "xt-02", name: "Boxy Studio Shirt", type: "top", gender: "unisex", note: "SƠ MI · DEMO LOOK", price: 590000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Cloud", hex: "#dedbd2" }, { name: "Ink", hex: "#222321" }, { name: "Dust", hex: "#a38e81" }], art: "shirt", description: "Một sơ mi phom hộp trong catalog mẫu. Thông tin sản phẩm thật sẽ được cập nhật sau." },
-  { id: "xt-03", name: "Wide Routine Trouser", type: "bottom", gender: "unisex", note: "QUẦN ỐNG RỘNG · DEMO LOOK", price: 720000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Graphite", hex: "#42433f" }, { name: "Moss", hex: "#74766c" }, { name: "Ink", hex: "#191a18" }], art: "trouser", description: "Minh họa quần ống rộng cho bản demo. Chưa có bảng size hoặc chất liệu thật." },
-  { id: "xt-04", name: "After Hours Hoodie", type: "top", gender: "unisex", note: "HOODIE · DEMO LOOK", price: 890000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Night", hex: "#242624" }, { name: "Ash", hex: "#a7a39a" }, { name: "Bordeaux", hex: "#603d3e" }], art: "hoodie", description: "Một hoodie demo để thử chức năng chọn size và giỏ hàng. Tên và giá chưa phải catalog bán thật." },
+  { id: "xt-01", name: "Relaxed Tee", type: "top", gender: "unisex", category: "t-shirts", note: "T-SHIRT · DEMO LOOK", price: 420000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Ink", hex: "#191a18" }, { name: "Chalk", hex: "#e5e0d6" }, { name: "Stone", hex: "#77746c" }], art: "tee", description: "Một dáng tee demo để phối cùng nhịp thường ngày. Tên mẫu, màu và giá chỉ minh họa." },
+  { id: "xt-02", name: "Boxy Studio Shirt", type: "top", gender: "unisex", category: "waffle", note: "WAFFLE SHIRT · DEMO LOOK", price: 590000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Cloud", hex: "#dedbd2" }, { name: "Ink", hex: "#222321" }, { name: "Dust", hex: "#a38e81" }], art: "shirt", description: "Một sơ mi phom hộp trong catalog mẫu. Thông tin sản phẩm thật sẽ được cập nhật sau." },
+  { id: "xt-03", name: "Wide Routine Trouser", type: "bottom", gender: "unisex", category: "pants", note: "PANTS · DEMO LOOK", price: 720000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Graphite", hex: "#42433f" }, { name: "Moss", hex: "#74766c" }, { name: "Ink", hex: "#191a18" }], art: "trouser", description: "Minh họa quần ống rộng cho bản demo. Chưa có bảng size hoặc chất liệu thật." },
+  { id: "xt-04", name: "After Hours Hoodie", type: "top", gender: "unisex", category: "hoodies", note: "HOODIE · DEMO LOOK", price: 890000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Night", hex: "#242624" }, { name: "Ash", hex: "#a7a39a" }, { name: "Bordeaux", hex: "#603d3e" }], art: "hoodie", description: "Một hoodie demo để thử chức năng chọn size và giỏ hàng. Tên và giá chưa phải catalog bán thật." },
+  { id: "xt-05", name: "Straight Denim Jean", type: "bottom", gender: "unisex", category: "denim", note: "DENIM · DEMO LOOK", price: 790000, sizes: ["S", "M", "L", "XL"], colors: [{ name: "Washed Blue", hex: "#657887" }, { name: "Ink", hex: "#242a31" }], art: "trouser", description: "Minh họa denim cho bộ lọc catalog demo. Màu, chất liệu, tên và giá chưa phải thông tin sản phẩm thật." },
 ];
 
 const lookbookItems = [
@@ -70,12 +71,14 @@ const filterStatus = document.querySelector("#filter-status");
 let currentFilter = "all";
 function applyFilter(filter) {
   currentFilter = filter;
-  const visible = products.filter((product) => filter === "all" || (filter === "unisex" ? product.gender === "unisex" : product.type === filter));
+  const visible = products.filter((product) => filter === "all" || product.category === filter);
   renderProducts(visible);
   filterButtons.forEach((button) => {
     const active = button.dataset.filter === filter;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
+    const count = button.querySelector("span");
+    if (count) count.textContent = String(filter === "all" ? products.length : products.filter((product) => product.category === button.dataset.filter).length).padStart(2, "0");
   });
   if (filterStatus) filterStatus.textContent = `Đang hiển thị ${visible.length} sản phẩm demo.`;
 }
@@ -306,7 +309,7 @@ function showAccountStep(stepId) {
   });
 }
 function updateAccountHeader() {
-  const label = accountPhone ? maskPhone(accountPhone).replace("****", " ••• ") : "ĐĂNG NHẬP";
+  const label = accountPhone ? maskPhone(accountPhone).replace("****", " ••• ") : "ACCOUNT";
   document.querySelectorAll("[data-account-label]").forEach((element) => { element.textContent = label; });
   document.querySelectorAll("[data-open='account']").forEach((button) => {
     button.setAttribute("aria-label", accountPhone ? `Tài khoản ${label}` : "Đăng nhập");
@@ -419,19 +422,58 @@ document.querySelector("#search-panel").addEventListener("transitionend", (event
 const rail = document.querySelector("#lookbook-rail");
 const railPosition = document.querySelector("#rail-position");
 const railCards = () => [...rail.querySelectorAll(".look-card")];
+const originalRailCards = railCards();
+function makeLoopCopy(card, direction) {
+  const copy = card.cloneNode(true);
+  copy.dataset.loopCopy = direction;
+  copy.tabIndex = -1;
+  copy.setAttribute("aria-hidden", "true");
+  return copy;
+}
+const leadingRailCopies = Array.from({ length: 3 }, (_, set) => originalRailCards.map((card) => makeLoopCopy(card, `leading-${set}`))).flat();
+const trailingRailCopies = Array.from({ length: 3 }, (_, set) => originalRailCards.map((card) => makeLoopCopy(card, `trailing-${set}`))).flat();
+const leadingRailFragment = document.createDocumentFragment();
+const trailingRailFragment = document.createDocumentFragment();
+leadingRailCopies.forEach((card) => leadingRailFragment.append(card));
+trailingRailCopies.forEach((card) => trailingRailFragment.append(card));
+rail.prepend(leadingRailFragment);
+rail.append(trailingRailFragment);
+let railLoopStart = 0;
+let railLoopCycle = 0;
+let currentRailIndex = 0;
+let wheelTarget = 0;
+function railSnapStart() {
+  return rail.getBoundingClientRect().left + (parseFloat(getComputedStyle(rail).paddingLeft) || 0);
+}
+function railTargetFor(card) {
+  return rail.scrollLeft + card.getBoundingClientRect().left - railSnapStart();
+}
+function recenterRailOnOriginal(index = currentRailIndex) {
+  if (!rail.getClientRects().length || !originalRailCards.length) return;
+  const safeIndex = Math.max(0, Math.min(originalRailCards.length - 1, index));
+  const realCard = originalRailCards[safeIndex];
+  const cycle = railTargetFor(trailingRailCopies[0]) - railTargetFor(originalRailCards[0]);
+  if (cycle <= 0) return;
+  const target = railTargetFor(realCard);
+  railLoopCycle = cycle;
+  railLoopStart = target;
+  rail.scrollLeft = target;
+  wheelTarget = target;
+}
+recenterRailOnOriginal(0);
 function updateRailPosition() {
   const cards = railCards();
   if (!cards.length) return;
-  const railRect = rail.getBoundingClientRect();
-  const snapStart = railRect.left + (parseFloat(getComputedStyle(rail).paddingLeft) || 0);
   const nearest = cards.reduce((best, card, index) => {
-    const distance = Math.abs(card.getBoundingClientRect().left - snapStart);
+    const distance = Math.abs(card.getBoundingClientRect().left - railSnapStart());
     return distance < best.distance ? { index, distance } : best;
   }, { index: 0, distance: Infinity });
-  railPosition.innerHTML = `${String(nearest.index + 1).padStart(2, "0")} <i>/</i> ${String(cards.length).padStart(2, "0")}`;
+  currentRailIndex = Number(cards[nearest.index].dataset.look) || 0;
+  railPosition.innerHTML = `${String(currentRailIndex + 1).padStart(2, "0")} <i>/</i> ${String(originalRailCards.length).padStart(2, "0")}`;
 }
 let railIndicatorFrame = 0;
 rail.addEventListener("scroll", () => {
+  normalizeRailPosition();
   if (railIndicatorFrame) return;
   railIndicatorFrame = requestAnimationFrame(() => { railIndicatorFrame = 0; updateRailPosition(); });
 }, { passive: true });
@@ -441,8 +483,13 @@ const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let dragState = null;
 let inertiaFrame = 0;
 let wheelFrame = 0;
-let wheelTarget = rail.scrollLeft;
+wheelTarget = rail.scrollLeft;
 let suppressDraggedClick = false;
+
+window.addEventListener("resize", () => {
+  const index = currentRailIndex;
+  requestAnimationFrame(() => recenterRailOnOriginal(index));
+});
 
 function stopRailInertia() {
   if (inertiaFrame) cancelAnimationFrame(inertiaFrame);
@@ -454,6 +501,17 @@ function stopRailWheelMotion() {
   if (wheelFrame) cancelAnimationFrame(wheelFrame);
   wheelFrame = 0;
   rail.classList.remove("is-wheel-scrolling");
+}
+
+function normalizeRailPosition() {
+  if (railLoopCycle <= 0) return 0;
+  const cycles = Math.floor((rail.scrollLeft - railLoopStart) / railLoopCycle);
+  if (!cycles) return 0;
+  const shift = -cycles * railLoopCycle;
+  rail.scrollLeft += shift;
+  if (wheelFrame) wheelTarget += shift;
+  if (dragState) dragState.startScrollLeft += shift;
+  return shift;
 }
 
 function nearestRailTarget() {
@@ -485,6 +543,7 @@ function startRailInertia(velocity) {
     previousTime = now;
     const before = rail.scrollLeft;
     rail.scrollLeft += velocity * elapsed;
+    normalizeRailPosition();
     if (Math.abs(rail.scrollLeft - before) < 0.1) velocity = 0;
     else velocity *= Math.pow(0.94, elapsed / 16.67);
     if (Math.abs(velocity) > 0.025) {
@@ -537,6 +596,7 @@ document.addEventListener("pointermove", (event) => {
   if (!dragState.moved) return;
   event.preventDefault();
   rail.scrollLeft = dragState.startScrollLeft - deltaX;
+  normalizeRailPosition();
   const now = performance.now();
   const elapsed = now - dragState.lastTime;
   if (elapsed > 0) dragState.velocity = -(event.clientX - dragState.lastX) / elapsed;
@@ -564,18 +624,21 @@ function animateRailWheel() {
     return;
   }
   rail.scrollLeft += distance * 0.28;
+  normalizeRailPosition();
   wheelFrame = requestAnimationFrame(animateRailWheel);
 }
 
 rail.addEventListener("wheel", (event) => {
-  if (event.deltaY === 0 || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+  if (event.deltaY === 0) return;
+  if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
+    stopRailWheelMotion();
+    wheelTarget = rail.scrollLeft;
+    return;
+  }
   const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientHeight : 1;
   const delta = event.deltaY * multiplier;
-  const maximum = rail.scrollWidth - rail.clientWidth;
   const currentTarget = wheelFrame ? wheelTarget : rail.scrollLeft;
-  const nextTarget = Math.max(0, Math.min(maximum, currentTarget + delta));
-  // At either end, leave the event alone so the page keeps scrolling.
-  if (Math.abs(nextTarget - currentTarget) < 0.5) return;
+  const nextTarget = currentTarget + delta;
   event.preventDefault();
   stopRailInertia();
   wheelTarget = nextTarget;
@@ -635,3 +698,104 @@ function updateHeroParallax() {
 window.addEventListener("scroll", updateHeroParallax, { passive: true });
 window.addEventListener("resize", updateHeroParallax, { passive: true });
 updateHeroParallax();
+
+const faqData = {
+  membership: { title: "MEMBERSHIP", questions: [
+    { question: "Đăng ký membership như thế nào?", answer: "Membership chưa được triển khai trong bản demo. Khi có chương trình chính thức, XUAN TIN sẽ công bố cách đăng ký tại đây." },
+    { question: "Tài khoản có lưu lịch sử đơn hàng không?", answer: "Hiện trang chưa kết nối hệ thống tài khoản hoặc đơn hàng. Đăng nhập bằng số điện thoại chỉ là mô phỏng giao diện." },
+  ] },
+  shipping: { title: "SHIPPING", questions: [
+    { question: "Chính sách vận chuyển và thời gian giao hàng?", answer: "Website hiện là bản demo, chưa nhận đơn thật. Phí giao hàng và thời gian dự kiến sẽ được shop xác nhận trước khi mở bán." },
+    { question: "Shop có giao hàng toàn quốc không?", answer: "Phạm vi giao hàng sẽ được công bố khi XUAN TIN xác nhận đơn vị vận chuyển và khu vực phục vụ." },
+  ] },
+  returns: { title: "RETURNS & EXCHANGES", questions: [
+    { question: "Điều kiện đổi trả sản phẩm trong bao lâu?", answer: "Chính sách đổi trả chính thức chưa được cung cấp. Shop sẽ cập nhật điều kiện và thời hạn cụ thể trước khi nhận đơn thật." },
+    { question: "Mình cần làm gì nếu sản phẩm có vấn đề?", answer: "Khi shop mở bán, bạn có thể liên hệ qua Zalo hoặc Instagram để được hướng dẫn theo chính sách chính thức." },
+  ] },
+  care: { title: "PRODUCT CARE", questions: [
+    { question: "Cách giặt và bảo quản sản phẩm?", answer: "Catalog hiện chưa có chất liệu thật. Khi mua sản phẩm, hãy ưu tiên hướng dẫn trên nhãn giặt của từng món." },
+    { question: "Màu sắc trên website có giống sản phẩm thật không?", answer: "Hình ảnh hiện tại là minh họa vector. Màu và chất liệu thật sẽ được cập nhật trong catalog trước khi mở bán." },
+  ] },
+  payment: { title: "PAYMENT", questions: [
+    { question: "Website có nhận thanh toán trực tuyến không?", answer: "Chưa. Bản demo không có cổng thanh toán và không gửi đơn hàng. Phương thức thanh toán sẽ được thông báo khi shop sẵn sàng bán." },
+    { question: "Giá đang hiển thị có phải giá bán thật không?", answer: "Không. Tên sản phẩm, hình minh họa, size và giá hiện tại đều là dữ liệu mẫu để trình diễn giao diện." },
+  ] },
+};
+const faqItems = document.querySelector("#faq-items");
+function renderFaqCategory(category) {
+  const content = faqData[category] || faqData.membership;
+  document.querySelector("#faq-category-title").textContent = content.title;
+  document.querySelectorAll("[data-faq-topic]").forEach((button) => {
+    const active = button.dataset.faqTopic === category;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  faqItems.innerHTML = content.questions.map((item, index) => {
+    const id = `faq-answer-${category}-${index}`;
+    return `<article class="faq-item"><h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="${id}"><span>${escapeHtml(item.question)}</span><i aria-hidden="true">+</i></button></h3><div class="faq-answer" id="${id}" aria-hidden="true" inert><div><p>${escapeHtml(item.answer)}</p></div></div></article>`;
+  }).join("");
+}
+document.querySelectorAll("[data-faq-topic]").forEach((button) => button.addEventListener("click", () => renderFaqCategory(button.dataset.faqTopic)));
+faqItems.addEventListener("click", (event) => {
+  const button = event.target.closest(".faq-question");
+  if (!button) return;
+  const item = button.closest(".faq-item");
+  const opening = button.getAttribute("aria-expanded") !== "true";
+  faqItems.querySelectorAll(".faq-item").forEach((other) => {
+    const otherButton = other.querySelector(".faq-question");
+    const answer = other.querySelector(".faq-answer");
+    const active = other === item && opening;
+    other.classList.toggle("is-open", active);
+    otherButton.setAttribute("aria-expanded", String(active));
+    answer.setAttribute("aria-hidden", String(!active));
+    answer.inert = !active;
+  });
+});
+renderFaqCategory("membership");
+
+const pageViews = [...document.querySelectorAll("[data-page-view]")];
+const routeAliases = { home: "home", top: "home", lookbook: "home", shop: "shop", about: "about", care: "care", faq: "faq" };
+function renderCurrentPage() {
+  const key = window.location.hash.replace(/^#/, "") || "home";
+  const page = routeAliases[key] || "home";
+  pageViews.forEach((view) => {
+    const active = view.dataset.pageView === page;
+    view.hidden = !active;
+    view.classList.toggle("is-active", active);
+    view.classList.remove("is-entering");
+    if (active) requestAnimationFrame(() => view.classList.add("is-entering"));
+  });
+  document.querySelectorAll("[data-page-route]").forEach((link) => {
+    if (link.dataset.pageRoute === page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  requestAnimationFrame(() => {
+    if (page === "home") {
+      recenterRailOnOriginal(currentRailIndex);
+      updateRailPosition();
+    }
+    const anchor = key === "lookbook" || key === "top" ? document.getElementById(key) : null;
+    const top = anchor ? anchor.getBoundingClientRect().top + window.scrollY - 76 : 0;
+    window.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    updateHeroParallax();
+  });
+}
+function navigateToHash(hash) {
+  const next = `#${hash}`;
+  if (window.location.hash === next) { renderCurrentPage(); return; }
+  window.history.pushState(null, "", next);
+  renderCurrentPage();
+}
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  const hash = link.getAttribute("href").slice(1);
+  if (!routeAliases[hash]) return;
+  link.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigateToHash(hash);
+    closeMenu();
+  });
+});
+window.addEventListener("popstate", renderCurrentPage);
+window.addEventListener("hashchange", renderCurrentPage);
+renderCurrentPage();

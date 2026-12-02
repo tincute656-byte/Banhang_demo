@@ -25,11 +25,12 @@
         <span></span><span></span>
       </button>
       <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
-        <a href="#shop">SHOP</a>
-        <a href="#lookbook">CAMPAIGN</a>
-        <a href="#about">ABOUT</a>
-        <button type="button" class="nav-account-trigger" data-open="account" aria-controls="account-panel" aria-label="Đăng nhập"><span data-account-label>ĐĂNG NHẬP</span></button>
-        <button type="button" class="nav-cart-trigger" data-open="cart" aria-controls="cart-drawer" aria-label="Mở giỏ hàng, 0 sản phẩm">GIỎ HÀNG <span class="nav-cart-count" id="nav-cart-count">0</span><span aria-hidden="true">↗</span></button>
+        <a href="#shop" data-page-route="shop">SHOP</a>
+        <a href="#about" data-page-route="about">ABOUT</a>
+        <a href="#care" data-page-route="care">CARE</a>
+        <a href="#faq" data-page-route="faq">FAQ</a>
+        <button type="button" class="nav-account-trigger" data-open="account" aria-controls="account-panel" aria-label="Đăng nhập"><span data-account-label>ACCOUNT</span></button>
+        <button type="button" class="nav-cart-trigger" data-open="cart" aria-controls="cart-drawer" aria-label="Mở giỏ hàng, 0 sản phẩm">GIỎ HÀNG (<span class="nav-cart-count" id="nav-cart-count">0</span>)</button>
         <div class="nav-social-links" aria-label="Kết nối với Xuan Tin">
           <a href="https://www.instagram.com/_xuantinnn?lqvp=MTlhbWdmOGMxOGNzaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
           <a href="https://www.tiktok.com/@xun.tn754?_r=1&amp;_t=ZS-9BtB8FHNjE2" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
@@ -37,19 +38,20 @@
           <a href="tel:0981959963">GỌI 0981 959 963</a>
         </div>
       </nav>
-      <a class="brand-lockup" href="#top" aria-label="Xuan Tin — về đầu trang">
+      <a class="brand-lockup" href="#home" aria-label="Xuan Tin — về trang chủ">
         <img src="assets/xuan-tin-logo.svg" alt="" width="34" height="34">
         <span>XUAN TIN</span>
       </a>
       <div class="header-tools" aria-label="Tiện ích cửa hàng">
-        <button type="button" class="header-link" data-open="search">TÌM KIẾM</button>
-        <button type="button" class="header-link account-link" data-open="account" aria-controls="account-panel" aria-label="Đăng nhập"><span data-account-label>ĐĂNG NHẬP</span></button>
-        <button type="button" class="header-link cart-trigger" data-open="cart" aria-label="Mở giỏ hàng, 0 sản phẩm">GIỎ HÀNG <span class="cart-count" id="cart-count">0</span><span aria-hidden="true">↗</span></button>
+        <button type="button" class="header-link" data-open="search">SEARCH</button>
+        <button type="button" class="header-link account-link" data-open="account" aria-controls="account-panel" aria-label="Đăng nhập"><span data-account-label>ACCOUNT</span></button>
+        <button type="button" class="header-link cart-trigger" data-open="cart" aria-label="Mở giỏ hàng, 0 sản phẩm">GIỎ HÀNG (<span class="cart-count" id="cart-count">0</span>)</button>
       </div>
     </div>
   </header>
 
   <main id="main">
+    <div class="page-view home-view is-active" id="home" data-page-view="home">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <img class="hero-image" src="assets/lookbook/hero.svg" alt="Minh họa campaign Xuan Tin với trang phục streetwear, không phải ảnh sản phẩm thật" fetchpriority="high">
       <div class="hero-shade" aria-hidden="true"></div>
@@ -108,29 +110,54 @@
       </div>
     </section>
 
+    <section class="home-closer page-shell" data-reveal>
+      <p class="eyebrow">XUAN TIN / EVERYDAY UNIFORM</p>
+      <h2>MẶC ĐIỀU BẠN<br><em>MUỐN NHỚ.</em></h2>
+      <a class="pill-cta" href="#shop">VÀO CỬA HÀNG <span aria-hidden="true">↗</span></a>
+    </section>
+    </div>
+
+    <div class="page-view shop-view" id="view-shop" data-page-view="shop" hidden>
     <section class="shop section-light" id="shop" aria-labelledby="shop-title">
+      <nav class="shop-category-bar" aria-label="Danh mục sản phẩm">
+        <div class="filter-list">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">ALL <span>05</span></button>
+          <button class="filter-button" type="button" data-filter="t-shirts" aria-pressed="false">T-SHIRTS</button>
+          <button class="filter-button" type="button" data-filter="waffle" aria-pressed="false">WAFFLE</button>
+          <button class="filter-button" type="button" data-filter="hoodies" aria-pressed="false">HOODIES</button>
+          <button class="filter-button" type="button" data-filter="pants" aria-pressed="false">PANTS</button>
+          <button class="filter-button" type="button" data-filter="denim" aria-pressed="false">DENIM</button>
+        </div>
+      </nav>
       <div class="page-shell">
         <div class="shop-topline" data-reveal><p class="eyebrow"><span>02 / THE SHOP</span><span class="section-index">DROP 001 · DEMO CATALOG</span></p><p class="demo-note">Tên, ảnh, lựa chọn size và giá bên dưới chỉ dùng để minh họa tương tác.</p></div>
         <div class="shop-heading" data-reveal>
           <h2 id="shop-title">DAILY<br><em>ROTATION.</em></h2>
           <p>Chọn một món. Tự phối theo cách của bạn.<br>Mẫu thật sẽ được cập nhật khi shop có catalog.</p>
         </div>
-        <div class="shop-toolbar" role="group" aria-label="Lọc sản phẩm">
-          <div class="filter-list">
-            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">TẤT CẢ <span>04</span></button>
-            <button class="filter-button" type="button" data-filter="top" aria-pressed="false">ÁO</button>
-            <button class="filter-button" type="button" data-filter="bottom" aria-pressed="false">QUẦN</button>
-            <button class="filter-button" type="button" data-filter="unisex" aria-pressed="false">UNISEX</button>
-          </div>
+        <div class="shop-toolbar" aria-label="Sắp xếp sản phẩm">
           <span class="sort-label">SẮP XẾP <b>MỚI NHẤT ↓</b></span>
         </div>
         <p id="filter-status" class="visually-hidden" aria-live="polite">Đang hiển thị tất cả sản phẩm demo.</p>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
-        <div class="shop-footline"><span>04 / 04 SAMPLE STYLES</span><span>PRODUCT IMAGERY: ORIGINAL VECTOR STUDIES</span></div>
+        <div class="shop-footline"><span>05 / 05 SAMPLE STYLES</span><span>PRODUCT IMAGERY: ORIGINAL VECTOR STUDIES</span></div>
       </div>
     </section>
+    </div>
 
-    <section class="manifesto" id="about" aria-labelledby="manifesto-title">
+    <div class="page-view about-view" id="about" data-page-view="about" hidden>
+    <section class="about-hero" aria-label="Xuan Tin about">
+      <img src="assets/lookbook/hero.svg" alt="Minh họa campaign Xuan Tin, hình ảnh demo">
+      <div class="about-hero-shade" aria-hidden="true"></div>
+      <div class="about-hero-content"><p class="eyebrow eyebrow-light">XUAN TIN / OUR STORY</p><h1>WEAR YOUR<br><em>OWN RHYTHM.</em></h1><a class="pill-cta pill-cta-light" href="#shop">SHOP NOW <span aria-hidden="true">↗</span></a></div>
+      <span class="about-hero-caption">CAMPAIGN STUDY 001 / ORIGINAL DEMO ART</span>
+    </section>
+    <section class="about-story page-shell" data-reveal>
+      <p class="eyebrow">A NOTE FROM XUAN TIN</p>
+      <h2>Trong một thế giới nơi thời trang luôn bị gắn với những dịp đặc biệt, XUAN TIN nhắc bạn rằng: sống và mặc đẹp là theo cách riêng của bạn, vào bất cứ lúc nào. Tại sao phải chờ đến một dịp đặc biệt mới được là chính mình?</h2>
+      <span class="about-story-signoff">MẶC THEO NHỊP RIÊNG · XUAN TIN</span>
+    </section>
+    <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
       <div class="manifesto-image-wrap"><img src="assets/lookbook/editorial.svg" alt="Minh họa một outfit streetwear trong không gian ánh sáng xiên" loading="lazy"></div>
       <div class="manifesto-copy" data-reveal>
         <p class="eyebrow eyebrow-light"><span>03 / THE XUAN TIN STATE OF MIND</span></p>
@@ -139,6 +166,12 @@
         <a class="underlined-link" href="#shop">TÌM OUTFIT CỦA BẠN <span aria-hidden="true">↗</span></a>
       </div>
       <span class="manifesto-caption">XUAN TIN STUDIO / CAMPAIGN STUDY 001</span>
+    </section>
+
+    <section class="about-values page-shell" aria-label="Giá trị Xuan Tin">
+      <article><span>01 / EVERYDAY</span><h3>Ngày thường<br>cũng đáng nhớ.</h3><p>Mỗi lựa chọn đều có thể bắt đầu từ điều khiến bạn thấy thoải mái.</p></article>
+      <article><span>02 / YOUR OWN</span><h3>Không cần<br>theo khuôn.</h3><p>Phong cách là cách bạn thể hiện mình, không phải một công thức cố định.</p></article>
+      <article><span>03 / LOCAL</span><h3>Chọn nhịp<br>của riêng mình.</h3><p>XUAN TIN là ý tưởng thời trang thường ngày dành cho những cá tính khác nhau.</p></article>
     </section>
 
     <section class="service-strip page-shell" aria-label="Thông tin cửa hàng">
@@ -151,6 +184,32 @@
       <div data-reveal><span class="service-number">02</span><h3>Chọn đúng size</h3><p>Size guide và thông tin form sẽ được thêm từ catalog thật.</p></div>
       <div data-reveal><span class="service-number">03</span><h3>Shop local, chất riêng</h3><p>Xuan Tin — ý tưởng thương hiệu thời trang thường ngày dành cho nam và nữ.</p></div>
     </section>
+    </div>
+
+    <section class="page-view care-view" id="care" data-page-view="care" hidden>
+      <div class="care-heading page-shell"><p class="eyebrow">XUAN TIN / COMMUNITY</p><h1>3 CORE PILLARS <em>of Care</em></h1><p>Ba định hướng cộng đồng mà XUAN TIN mong muốn theo đuổi. Chương trình và cách triển khai cụ thể sẽ được cập nhật khi có hoạt động chính thức.</p></div>
+      <div class="care-pillars page-shell">
+        <article class="care-pillar-card"><span>01 / THE IMMEDIATE RESPONSE</span><h2>PHẢN ỨNG<br>KHẨN CẤP</h2><p>Hướng đến việc sẻ chia hỗ trợ thiết yếu và kịp thời với cộng đồng chịu ảnh hưởng bởi thiên tai.</p></article>
+        <article class="care-pillar-card"><span>02 / THE HEALING TOUCH</span><h2>ĐIỂM TỰA<br>Y TẾ</h2><p>Mong muốn góp sức vào chi phí điều trị và chăm sóc sức khỏe cho trẻ em, người bệnh có hoàn cảnh khó khăn.</p></article>
+        <article class="care-pillar-card"><span>03 / THE EDUCATIONAL LOOM</span><h2>CHẮP CÁNH<br>TRI THỨC</h2><p>Hướng đến học bổng, đồ dùng học tập và cải thiện lớp học để thêm nhiều học sinh có cơ hội tiếp tục đến trường.</p></article>
+      </div>
+      <p class="care-demo-note page-shell">ĐỊNH HƯỚNG CHO TƯƠNG LAI · CHƯA PHẢI CAM KẾT HAY CHƯƠNG TRÌNH ĐANG TRIỂN KHAI</p>
+    </section>
+
+    <section class="page-view faq-view" id="faq" data-page-view="faq" hidden>
+      <div class="faq-hero"><img src="assets/lookbook/scene-04.svg" alt="Minh họa đường phố trong lookbook Xuan Tin"><div class="faq-hero-shade"></div><h1>In case you were<br><em>wondering...</em></h1></div>
+      <div class="faq-layout page-shell">
+        <aside class="faq-sidebar"><p class="eyebrow">XUAN TIN / HELP DESK</p><h2>FAQ</h2><nav class="faq-topics" aria-label="Chủ đề câu hỏi thường gặp">
+          <button type="button" class="faq-topic is-active" data-faq-topic="membership" aria-pressed="true">MEMBERSHIP</button>
+          <button type="button" class="faq-topic" data-faq-topic="shipping" aria-pressed="false">SHIPPING</button>
+          <button type="button" class="faq-topic" data-faq-topic="returns" aria-pressed="false">RETURNS &amp; EXCHANGES</button>
+          <button type="button" class="faq-topic" data-faq-topic="care" aria-pressed="false">PRODUCT CARE</button>
+          <button type="button" class="faq-topic" data-faq-topic="payment" aria-pressed="false">PAYMENT</button>
+        </nav></aside>
+        <section class="faq-content" aria-live="polite" aria-labelledby="faq-category-title"><p class="eyebrow">ANSWERS / XUAN TIN</p><h2 id="faq-category-title">MEMBERSHIP</h2><div class="faq-items" id="faq-items"></div></section>
+      </div>
+    </section>
+  </main>
 
     <footer class="site-footer" id="footer">
       <div class="footer-wordmark" aria-label="Xuan Tin — wear your own rhythm"><span>XUAN</span><em>Tin.</em></div>
@@ -177,8 +236,6 @@
       </div>
       <div class="footer-bottom"><span>© 2026 XUAN TIN · BẢN DEMO</span><span>MADE FOR YOUR EVERYDAY</span><span>VIET NAM · UTC+7</span></div>
     </footer>
-  </main>
-
   <div class="overlay" id="overlay" hidden></div>
 
   <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-modal="true" role="dialog" hidden>
